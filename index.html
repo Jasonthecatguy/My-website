@@ -1461,6 +1461,14 @@ details[open] > summary .chev{transform:rotate(180deg)}
   .ab2-tag{left:4%;bottom:8%;padding:10px 12px}
   .ab2-hero-art .ab2-badge{right:2%;top:6%}
 }
+@media (min-width:821px){
+  .ab2-hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ab2-hero-art{order:-1}
+  .ab2-frame-line{transform:translateX(calc(-50% - 18px))}
+  .ab2-tag{left:auto;right:calc(50% - min(220px,46%) - 24px)}
+  .ab2-hero-art .ab2-badge{right:auto;left:calc(50% - min(220px,46%) - 40px)}
+  .ab2-hero-copy{padding-left:clamp(10px,2vw,30px)}
+}
 /* cards glide in from the left when a collection comes into view */
 .cv-track.slide .brd{animation:slidein .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes slidein{from{transform:translateX(-70px);opacity:.35}to{transform:none;opacity:1}}
