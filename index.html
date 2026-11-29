@@ -1518,6 +1518,37 @@ details[open] > summary .chev{transform:rotate(180deg)}
   .ab2-hero-copy .ab2-mission em{color:#FFD27A}
   .ab2-ctam{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:15px 26px;border-radius:999px;background:#E06A1F;color:#fff;font:700 13px var(--disp);letter-spacing:.18em;text-transform:uppercase;box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .35), 0 10px 24px rgb(0 0 0 / .25)}
 }
+
+/* ===== About: my story ===== */
+.ab2-story{background:#fff;padding-block:clamp(80px,10vw,130px)}
+.st-head{max-width:760px}
+.st-head h2{margin-top:10px;font-size:clamp(36px,5vw,60px);font-weight:700;line-height:1.02}
+.st-head h2 em{font-style:normal;color:var(--og2)}
+.st-intro{margin-top:18px;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--gy);max-width:50ch}
+.st-list{list-style:none;margin:clamp(50px,7vw,90px) 0 0;padding:0;display:grid;gap:clamp(56px,8vw,110px)}
+.st-ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center}
+.st-ch:nth-child(even) .st-img{order:2}
+.st-img{margin:0;border-radius:20px;overflow:hidden;background:var(--pc);box-shadow:0 24px 50px -24px rgb(0 0 0 / .35)}
+.st-img img{width:100%;height:100%;object-fit:cover;display:block}
+.st-wide .st-img{aspect-ratio:4/3}
+.st-tall .st-img{aspect-ratio:4/5;max-width:420px;justify-self:center;width:100%}
+.st-tag{display:inline-block;font:700 12px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--bk);background:var(--og);border-radius:999px;padding:6px 12px}
+.st-txt h3{margin-top:16px;font-family:var(--disp);font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.1;letter-spacing:-0.01em}
+.st-txt p{margin-top:14px;font-size:16.5px;line-height:1.7;color:#4A4A4A;max-width:48ch}
+.st-quote{margin:clamp(70px,9vw,120px) 0 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,60px);align-items:center;background:var(--bk);color:#fff;border-radius:28px;padding:clamp(28px,5vw,60px)}
+.st-quote p{font-family:var(--disp);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.2}
+.st-quote em{font-style:normal;color:var(--og)}
+.st-quote figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.st-quote img{width:100%;height:100%;object-fit:cover;display:block}
+.st-credit{margin-top:16px;font-size:13px;color:var(--gy)}
+.st-credit a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .st-ch{grid-template-columns:1fr;gap:20px}
+  .st-ch:nth-child(even) .st-img{order:0}
+  .st-tall .st-img{max-width:none;aspect-ratio:4/4.4}
+  .st-quote{grid-template-columns:1fr}
+  .st-quote figure{max-width:260px}
+}
 /* cards glide in from the left when a collection comes into view */
 .cv-track.slide .brd{animation:slidein .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes slidein{from{transform:translateX(-70px);opacity:.35}to{transform:none;opacity:1}}
@@ -1870,18 +1901,45 @@ details[open] > summary .chev{transform:rotate(180deg)}
     </div>
   </section>
 
-  <!-- about me -->
-  <section class="ab2-about" aria-labelledby="ab2AboutT">
-    <div class="ab2-wrap ab2-about-in">
-      <figure class="ab2-about-photo"><span class="blob" aria-hidden="true"></span><img src="img/hero-jason3.webp" alt="Jason sitting with a white kitten and a Bengal cat" width="1200" height="1495" loading="lazy"></figure>
-      <div class="ab2-about-copy">
-        <p class="ab2-k">About me</p>
-        <h2 id="ab2AboutT">Jason</h2>
-        <p class="ab2-sub">The Cat Guy</p>
-        <p class="ab2-lead">A cat parent on a mission to change how Nigeria sees cats: from something to fear to a member of the family.</p>
-        <p class="ab2-p">Growing up, I heard the same things everyone hears: black cats are witches, cats bring bad luck, cats can't love you. Then I got to know cats, and none of it was true. So I started Jasonthecatguy to bust the myths, help new cat owners, find loving homes for healthy cats, and share the food and accessories I trust for my own.</p>
-        <p class="ab2-sig">Jasonthecatguy</p>
-      </div>
+  <!-- my story -->
+  <section class="ab2-story" aria-labelledby="ab2StoryT">
+    <div class="ab2-wrap">
+      <header class="st-head">
+        <p class="ab2-k">My story</p>
+        <h2 id="ab2StoryT">I grew up believing cats were <em>witches.</em></h2>
+        <p class="st-intro">If you'd told me I'd one day be known as Jason the Cat Guy, I'd have laughed in your face. Here's how it happened.</p>
+      </header>
+      <ol class="st-list">
+      <li class="st-ch st-tall">
+        <figure class="st-img"><img src="img/story/headphones.webp" alt="Jason in headphones holding a white kitten" loading="lazy" decoding="async"></figure>
+        <div class="st-txt"><span class="st-tag">Before 2020</span><h3>I've always been a dog guy.</h3><p>I grew up in a Pentecostal home where people treated cats with suspicion. If a cat crossed your path, someone would probably pray. So I avoided them completely. I even ran a kennel where I trained, bred and sold dogs.</p></div>
+      </li>
+      <li class="st-ch st-wide">
+        <figure class="st-img"><img src="img/story/bed.webp" alt="Jason relaxing on a bed with two cats" loading="lazy" decoding="async"></figure>
+        <div class="st-txt"><span class="st-tag">2020</span><h3>Seven cats, and one very scared visitor.</h3><p>I visited my friend Ayo and froze at the door: there were cats everywhere. My first thought was, “These people must be witches.” Then one cat ignored my fear, wrapped its tail around my leg and demanded attention. Ayo handed me some treats, and by the end of that visit I'd forgotten I was supposed to be afraid. By my third visit, I knew I wanted a cat of my own.</p></div>
+      </li>
+      <li class="st-ch st-wide">
+        <figure class="st-img"><img src="img/story/kitten-white.webp" alt="Jason holding up a fluffy white kitten" loading="lazy" decoding="async"></figure>
+        <div class="st-txt"><span class="st-tag">Turkish Angoras</span><h3>I didn't think Nigerians would pay for cats.</h3><p>Ayo asked me to help find buyers for some Turkish Angora kittens. I priced them at ₦20K each. They sold quickly, and talking to the buyers showed me there was a whole community of cat lovers across Nigeria. That curiosity sent me down a rabbit hole of breeds, behaviour and care.</p></div>
+      </li>
+      <li class="st-ch st-tall">
+        <figure class="st-img"><img src="img/story/two-angora.webp" alt="Jason holding two white cats" loading="lazy" decoding="async"></figure>
+        <div class="st-txt"><span class="st-tag">2021</span><h3>Then I got my first cat, Nyssa.</h3><p>She had the biggest personality I'd ever met, affectionate but only on her own terms. If she wanted company, she'd come to you. She taught me about boundaries, consent and respect, and that lesson spilled into the rest of my life.</p></div>
+      </li>
+      <li class="st-ch st-wide">
+        <figure class="st-img"><img src="img/story/kiss.webp" alt="Jason kissing a grey and white cat" loading="lazy" decoding="async"></figure>
+        <div class="st-txt"><span class="st-tag">The nickname</span><h3>“You're Jason the Cat Guy, right?”</h3><p>One day an Uber driver greeted me that way. Someone had saved my number as “Jason the Cat Guy” on Truecaller, and it stuck. Cat owners started reaching out for advice, so I started a WhatsApp group. People shared stories of threatening neighbours, accusing relatives and landlords who refused pets. What began as a small chat became a real community.</p></div>
+      </li>
+      <li class="st-ch st-tall">
+        <figure class="st-img"><img src="img/story/graduation.webp" alt="Jason in a graduation gown holding a white cat" loading="lazy" decoding="async"></figure>
+        <div class="st-txt"><span class="st-tag">Today</span><h3>From an online community to a cat café.</h3><p>After years of building online, my team and I built our first cat café: a physical space where people can meet cats, challenge old stereotypes and leave seeing them a little differently.</p></div>
+      </li>
+      </ol>
+      <blockquote class="st-quote">
+        <p>If there's one thing I hope Nigerians take away from my story, it's this: <em>cats aren't evil, they're just misunderstood.</em></p>
+        <figure><img src="img/story/ginger-kitten.webp" alt="Jason smiling with a ginger kitten" loading="lazy"></figure>
+      </blockquote>
+      <p class="st-credit">As told to <a href="https://www.instagram.com/zikokomag/" target="_blank" rel="noopener">Zikoko</a></p>
     </div>
   </section>
 
