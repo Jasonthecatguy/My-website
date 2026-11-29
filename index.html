@@ -13,7 +13,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700;800&family=Anton&family=Poppins:wght@800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700;800&family=Anton&family=Poppins:wght@800&family=Lilita+One&family=Syne:wght@600;700;800&family=Mrs+Saint+Delafield&display=swap">
 <style>
 /* Layout follows the reference site section by section: rounded photo hero with nav inside and a giant wordmark behind the cat;
    finder bar; benefit cards around a round photo on a thick swoosh; marquee shop header + grid; product detail with sticky buy bar;
@@ -1342,6 +1342,102 @@ details[open] > summary .chev{transform:rotate(180deg)}
   .ab-do-card b{font-size:20px}
   .ab-ctas .ab-btn{width:100%;justify-content:space-between}
 }
+
+/* ===================== ABOUT (portfolio layout) ===================== */
+.ab2{--pc:#FDEDE2;--og:#FDB646;--og2:#F5A623;--bk:#111;--gy:#6B6B6B;--disp:"Syne","Lexend","Inter",Arial,sans-serif;--sig:"Mrs Saint Delafield","Brush Script MT",cursive;color:var(--bk);background:#fff;font-family:"Inter",-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.ab2-wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.ab2 h1,.ab2 h2{font-family:var(--disp);letter-spacing:-0.02em}
+/* intro */
+.ab2-hero{background:var(--pc);overflow:hidden;border-bottom:1px solid rgb(0 0 0 / .06)}
+.ab2-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:clamp(100px,10vw,130px);min-height:clamp(560px,80vh,720px)}
+.ab2-hello{display:flex;align-items:center;gap:14px;font-family:var(--disp);font-size:clamp(18px,1.8vw,22px);font-weight:600}
+.ab2-hello .line{width:44px;height:1.5px;background:var(--bk)}
+.ab2-name{position:relative;margin-top:16px;font-size:clamp(52px,8vw,104px);font-weight:700;line-height:.95}
+.ab2-name .dot{position:absolute;left:-.12em;top:.02em;width:.72em;height:.72em;border-radius:50%;background:var(--og);z-index:-1}
+.ab2-name{isolation:isolate}
+.ab2-role{margin-top:18px;font-family:var(--disp);font-size:clamp(15px,1.4vw,18px);font-weight:600;color:#333}
+.ab2-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ab2-btn{display:inline-flex;align-items:center;gap:10px;border-radius:8px;padding:12px 20px;font:600 14px var(--disp);border:1.5px solid var(--bk);color:var(--bk);background:transparent;transition:transform .2s, background .2s, color .2s}
+.ab2-btn:hover{transform:translateY(-2px);background:var(--bk);color:#fff}
+.ab2-btn.dark{background:var(--bk);color:#fff}
+.ab2-btn.dark:hover{background:#333}
+.ab2-meta{display:flex;align-items:center;gap:22px;margin-top:clamp(36px,5vw,64px)}
+.ab2-stat{display:flex;align-items:center;gap:10px}
+.ab2-stat b{font-family:var(--disp);font-size:clamp(30px,3vw,40px);font-weight:700}
+.ab2-stat span{font-size:13px;line-height:1.25;color:#333}
+.ab2-meta .sep{width:1px;height:28px;background:rgb(0 0 0 / .2)}
+.ab2-social{display:flex;gap:16px}
+.ab2-social a{color:var(--bk);transition:color .2s, transform .2s}
+.ab2-social a:hover{color:var(--og2);transform:translateY(-2px)}
+.ab2-hero-art{position:relative;align-self:end;height:100%;min-height:460px}
+.ab2-diamond{position:absolute;left:8%;right:-25%;top:4%;bottom:-25%;background:linear-gradient(160deg,var(--og),var(--og2));border-radius:80px;transform:rotate(45deg);transform-origin:center;overflow:hidden}
+.ab2-sig-big{position:absolute;left:-12%;top:44%;transform:rotate(-45deg);font-family:var(--sig);font-size:clamp(110px,13vw,190px);color:rgb(255 255 255 / .9);white-space:nowrap;line-height:1}
+.ab2-hero-art img{position:absolute;left:52%;bottom:0;transform:translateX(-50%);height:min(100%,600px);width:auto;max-width:none;filter:drop-shadow(0 20px 30px rgb(0 0 0 / .2))}
+.ab2-badge{position:absolute;right:4%;bottom:8%;width:110px;height:110px;border-radius:50%;background:var(--bk);color:#fff;display:grid;place-items:center;z-index:2;box-shadow:0 10px 24px rgb(0 0 0 / .25)}
+.ab2-badge .ring{position:absolute;inset:0;width:100%;height:100%;animation:ab2spin 14s linear infinite}
+.ab2-badge text{font:700 10.5px var(--disp);letter-spacing:2.5px;fill:#fff}
+.ab2-badge i{width:46px;height:46px;border-radius:50%;background:var(--og);color:var(--bk);display:grid;place-items:center}
+@keyframes ab2spin{to{transform:rotate(360deg)}}
+/* about me */
+.ab2-about{background:var(--pc);padding-block:clamp(70px,9vw,110px)}
+.ab2-about-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,80px);align-items:center}
+.ab2-about-photo{position:relative;margin:0;aspect-ratio:1/1.05;max-width:440px;width:100%;justify-self:center;display:flex;align-items:flex-end;justify-content:center}
+.ab2-about-photo .blob{position:absolute;left:0;right:0;bottom:0;height:72%;border-radius:38% 38% 32% 32% / 40% 40% 30% 30%;background:var(--og)}
+.ab2-about-photo img{position:relative;width:94%;height:auto;display:block}
+.ab2-k{font-size:14px;font-weight:600;color:var(--og2)}
+.ab2-k.center{text-align:center}
+.ab2-about-copy h2{margin-top:8px;font-size:clamp(36px,4.4vw,54px);font-weight:700;line-height:1}
+.ab2-sub{margin-top:10px;font-family:var(--disp);font-size:17px;font-weight:600}
+.ab2-lead{margin-top:20px;font-family:var(--disp);font-size:17px;font-weight:600;line-height:1.5;max-width:44ch}
+.ab2-p{margin-top:16px;font-size:15.5px;line-height:1.7;color:var(--gy);max-width:52ch}
+.ab2-sig{margin-top:18px;font-family:var(--sig);font-size:56px;line-height:1;color:var(--bk)}
+/* vision */
+.ab2-vision{padding-block:clamp(80px,10vw,120px)}
+.ab2-vision-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,80px);align-items:center}
+.ab2-vision h2{font-size:clamp(32px,4.4vw,52px);font-weight:700;line-height:1.08;max-width:14ch}
+.ab2-stats{display:flex;gap:clamp(24px,4vw,48px);margin-top:28px}
+.ab2-stats b{display:block;font-family:var(--disp);font-size:clamp(28px,3vw,36px);font-weight:700}
+.ab2-stats span{font-size:13px;color:#333}
+.ab2-big{position:relative;font-family:var(--disp);font-weight:700;line-height:1}
+.ab2-big .num{position:relative;display:inline-block;font-size:clamp(48px,6vw,76px);isolation:isolate}
+.ab2-big .num i{position:absolute;left:-.1em;top:-.05em;width:1.05em;height:1.05em;border-radius:50%;background:var(--og);z-index:-1}
+.ab2-big .outline{display:block;margin-top:8px;font-size:clamp(34px,4.4vw,56px);line-height:1.05;color:transparent;-webkit-text-stroke:1.5px #9A9A9A}
+.ab2-hellocard{position:relative;display:grid;gap:6px;margin-top:34px;background:var(--bk);color:#fff;border-radius:14px;padding:22px 70px 22px 24px;transition:transform .25s}
+.ab2-hellocard:hover{transform:translateY(-3px)}
+.ab2-hellocard small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--og)}
+.ab2-hellocard b{font-family:var(--disp);font-size:clamp(20px,2.2vw,26px);font-weight:600}
+.ab2-hellocard i{position:absolute;right:24px;bottom:22px;color:var(--og)}
+.ab2-hellocard i svg{width:24px;height:24px}
+/* banner */
+.ab2-banner-wrap{padding-bottom:clamp(80px,10vw,120px)}
+.ab2-banner{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:21/8;background:#ddd}
+.ab2-banner img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;transition:transform .6s ease}
+.ab2-banner:hover img{transform:scale(1.03)}
+.ab2-banner .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:var(--og);color:var(--bk);display:grid;place-items:center;box-shadow:0 0 0 10px rgb(253 182 70 / .3), 0 12px 30px rgb(0 0 0 / .25)}
+.ab2-banner .cap{position:absolute;left:20px;bottom:18px;background:rgb(17 17 17 / .75);color:#fff;font:600 13px var(--disp);border-radius:999px;padding:8px 14px}
+/* what I do */
+.ab2-do{background:var(--pc);padding-block:clamp(80px,10vw,120px)}
+.ab2-do h2{text-align:center;margin-top:10px;font-size:clamp(30px,4vw,46px);font-weight:700}
+.ab2-do-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,56px)}
+.ab2-do-grid a{position:relative;display:grid;gap:6px;background:#fff;border-radius:16px;padding:28px 70px 28px 28px;border:1px solid rgb(0 0 0 / .06);transition:transform .25s, box-shadow .25s}
+.ab2-do-grid a:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgb(0 0 0 / .08)}
+.ab2-do-grid small{font:700 13px var(--disp);color:var(--og2)}
+.ab2-do-grid b{font-family:var(--disp);font-size:22px;font-weight:700}
+.ab2-do-grid span{font-size:14.5px;color:var(--gy);line-height:1.5}
+.ab2-do-grid i{position:absolute;right:24px;top:26px;width:36px;height:36px;border-radius:8px;background:var(--bk);color:#fff;display:grid;place-items:center}
+@media (max-width:820px){
+  .ab2-hero-in{grid-template-columns:1fr;min-height:0;padding-top:96px;gap:10px}
+  .ab2-hero-art{min-height:0;height:380px;margin:0 -20px}
+  .ab2-diamond{left:18%;right:-10%;top:8%;bottom:-40%;border-radius:60px}
+  .ab2-badge{width:88px;height:88px;right:6%;bottom:6%}.ab2-badge i{width:38px;height:38px}
+  .ab2-about-in,.ab2-vision-in{grid-template-columns:1fr}
+  .ab2-about-photo{max-width:320px}
+  .ab2-banner{aspect-ratio:4/3}
+  .ab2-do-grid{grid-template-columns:1fr}
+  .ab2-do-grid a{padding:22px 64px 22px 22px}
+  .ab2-meta{flex-wrap:wrap;gap:16px}
+}
+@media (prefers-reduced-motion: reduce){.ab2-badge .ring{animation:none}}
 /* cards glide in from the left when a collection comes into view */
 .cv-track.slide .brd{animation:slidein .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes slidein{from{transform:translateX(-70px);opacity:.35}to{transform:none;opacity:1}}
@@ -1661,77 +1757,96 @@ details[open] > summary .chev{transform:rotate(180deg)}
 </div>
 
 <!-- ABOUT JASON VIEW -->
-<div class="ab-view" id="aboutView" hidden>
-  <header class="ab-hero">
-    <div class="ab-hero-in">
-      <div class="ab-copy">
-        <p class="ab-eyebrow">About</p>
-        <h1>Hi, I'm Jason. <span>The Cat Guy.</span></h1>
-        <p class="ab-lede">I'm a cat parent in Lagos on a mission to change how Nigeria sees cats: from something to fear to a member of the family.</p>
-        <div class="ab-ctas">
-          <a class="ab-btn primary" href="#community">Join the community<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <a class="ab-btn" href="https://instagram.com/jasonthecatguy" target="_blank" rel="noopener"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></i>@Jasonthecatguy</a>
+<div class="ab2" id="aboutView" hidden>
+  <!-- intro -->
+  <section class="ab2-hero">
+    <div class="ab2-wrap ab2-hero-in">
+      <div class="ab2-hero-copy">
+        <p class="ab2-hello"><span class="line" aria-hidden="true"></span>Hello, I'm <span aria-hidden="true">👋</span></p>
+        <h1 class="ab2-name"><span class="dot" aria-hidden="true"></span>Jason<br>the Cat Guy</h1>
+        <p class="ab2-role">Cat parent and advocate <span aria-hidden="true">|</span> Based in Lagos, Nigeria</p>
+        <div class="ab2-btns">
+          <a class="ab2-btn dark" href="https://wa.me/2347064847573?text=Hi%20Jason%21%20I%20just%20read%20your%20story%20on%20your%20website." target="_blank" rel="noopener">Let's talk <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="ab2-btn" href="#buy-a-cat">Find a cat <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        </div>
+        <div class="ab2-meta">
+          <p class="ab2-stat"><b>11</b><span>breeds<br>available</span></p>
+          <span class="sep" aria-hidden="true"></span>
+          <nav class="ab2-social" aria-label="Social links">
+            <a href="https://instagram.com/jasonthecatguy" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+            <a href="https://tiktok.com/@jasonthecatguy" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.1a7.6 7.6 0 0 1-4-1.2v6.3A6 6 0 1 1 10.5 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3z"/></svg></a>
+            <a href="https://wa.me/2347064847573" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+          </nav>
         </div>
       </div>
-      <figure class="ab-photo">
-        <div class="ab-glow" aria-hidden="true"></div>
-        <img src="img/hero-jason3.webp" alt="Jason sitting with a white kitten and a Bengal cat" width="1200" height="1495">
-      </figure>
-    </div>
-  </header>
-
-  <section class="ab-story" aria-labelledby="abStoryT">
-    <div class="ab-grid">
-      <figure class="ab-story-photo"><img src="img/hero-jason.webp" alt="Jason holding his Siamese cat close" width="1200" height="1520" loading="lazy"></figure>
-      <div class="ab-story-copy">
-        <p class="ab-k">My story</p>
-        <h2 id="abStoryT">Cats in Nigeria get a bad name. I'm here to change that.</h2>
-        <p>Growing up, I heard the same things everyone hears: black cats are witches, cats bring bad luck, cats can't love you. Then I got to know cats, and I learned none of it is true.</p>
-        <p>Cats are curious, funny and deeply loyal. They just needed someone to tell their side of the story. So I started Jasonthecatguy to share what I've learned, bust the myths, and help more Nigerians enjoy life with a cat.</p>
-        <p>Today that means videos and talks, help for new cat owners, healthy cats for loving homes, and the food, treats and accessories I trust for my own cats.</p>
-        <p class="ab-todo">Add your own story here: when you started, your first cat, and the moment that made you the Cat Guy.</p>
+      <div class="ab2-hero-art">
+        <div class="ab2-diamond" aria-hidden="true"><span class="ab2-sig-big">Jason</span></div>
+        <img src="img/hero-jason.webp" alt="Jason holding his Siamese cat" width="1200" height="1520">
+        <a class="ab2-badge" href="#ab2-hello" aria-label="Contact me">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ab2c" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><text><textPath href="#ab2c">CONTACT ME · CONTACT ME · CONTACT ME ·</textPath></text></svg>
+          <i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i>
+        </a>
       </div>
     </div>
   </section>
 
-  <blockquote class="ab-quote">
-    <p>“A cat isn't bad luck. A cat is a friend who hasn't met you yet.”</p>
-    <cite>Jason, the Cat Guy</cite>
-  </blockquote>
-
-  <section class="ab-values" aria-labelledby="abValT">
-    <div class="ab-in">
-      <p class="ab-k center">What I believe</p>
-      <h2 id="abValT">Four things I live by</h2>
-      <div class="ab-cards">
-        <div class="ab-card"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9-9.5C1.5 7 5 3 8.5 4.5 10 5 11 6 12 7.5 13 6 14 5 15.5 4.5 19 3 22.5 7 21 11.5 19 16.5 12 21 12 21z"/></svg></i><b>Cats are family</b><p>Every cat deserves a home where it's safe, fed and loved.</p></div>
-        <div class="ab-card"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></i><b>Facts over fear</b><p>Superstition shouldn't decide how an animal is treated.</p></div>
-        <div class="ab-card"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></i><b>Honest advice</b><p>I only recommend what I'd give my own cats.</p></div>
-        <div class="ab-card"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 2-4 4-4s3 1 3 3"/></svg></i><b>Community first</b><p>Cat lovers in Nigeria are stronger together.</p></div>
+  <!-- about me -->
+  <section class="ab2-about" aria-labelledby="ab2AboutT">
+    <div class="ab2-wrap ab2-about-in">
+      <figure class="ab2-about-photo"><span class="blob" aria-hidden="true"></span><img src="img/hero-jason3.webp" alt="Jason sitting with a white kitten and a Bengal cat" width="1200" height="1495" loading="lazy"></figure>
+      <div class="ab2-about-copy">
+        <p class="ab2-k">About me</p>
+        <h2 id="ab2AboutT">Jason</h2>
+        <p class="ab2-sub">The Cat Guy</p>
+        <p class="ab2-lead">A cat parent on a mission to change how Nigeria sees cats: from something to fear to a member of the family.</p>
+        <p class="ab2-p">Growing up, I heard the same things everyone hears: black cats are witches, cats bring bad luck, cats can't love you. Then I got to know cats, and none of it was true. So I started Jasonthecatguy to bust the myths, help new cat owners, find loving homes for healthy cats, and share the food and accessories I trust for my own.</p>
+        <p class="ab2-sig">Jasonthecatguy</p>
       </div>
     </div>
   </section>
 
-  <section class="ab-do" aria-labelledby="abDoT">
-    <div class="ab-in">
-      <p class="ab-k center">What I do</p>
-      <h2 id="abDoT">How I can help you and your cat</h2>
-      <div class="ab-do-grid">
-        <a class="ab-do-card" href="#new-to-cats"><small>Learn</small><b>New to cat parenting</b><span>A simple road map from choosing a cat to daily care.</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-        <a class="ab-do-card" href="#buy-a-cat"><small>Find a cat</small><b>Buy a cat</b><span>Healthy local and imported breeds, with honest prices.</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-        <a class="ab-do-card" href="#book"><small>One-on-one</small><b>Book a consultation</b><span>Talk to me about care, behaviour or choosing a breed.</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-        <a class="ab-do-card" href="#shop"><small>Shop</small><b>Food, treats and toys</b><span>The products I trust, delivered from my catalogue.</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <!-- vision -->
+  <section class="ab2-vision" aria-labelledby="ab2VisT">
+    <div class="ab2-wrap ab2-vision-in">
+      <div>
+        <h2 id="ab2VisT">My vision is to make every cat in Nigeria feel at home</h2>
+        <p class="ab2-p">Through honest advice, myth-busting content and a growing community, I want more families to welcome cats, care for them properly, and see them for what they are: loyal, funny, loving companions.</p>
+        <div class="ab2-stats">
+          <p><b>11</b><span>Cat breeds</span></p>
+          <p><b>33</b><span>Shop products</span></p>
+          <p><b>4</b><span>Ways I can help</span></p>
+        </div>
+      </div>
+      <div class="ab2-vision-side">
+        <p class="ab2-big"><span class="num"><i aria-hidden="true"></i>No. 1</span><span class="outline">voice for cats<br>in Nigeria</span></p>
+        <a class="ab2-hellocard" id="ab2-hello" href="https://wa.me/2347064847573?text=Hi%20Jason%21%20I%20just%20read%20your%20story%20on%20your%20website." target="_blank" rel="noopener">
+          <small>Say hello!</small><b>+234 706 484 7573</b><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></i>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="ab-join">
-    <div class="ab-join-in">
-      <h2>Come and be part of Nigeria's cat community.</h2>
-      <p>Ask questions, share your cat, and help change how people see cats.</p>
-      <div class="ab-ctas center">
-        <a class="ab-btn primary" href="#community">Join the community<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="ab-btn dark" href="https://wa.me/2347064847573?text=Hi%20Jason%21%20I%20just%20read%20your%20story%20on%20your%20website." target="_blank" rel="noopener">Say hi on WhatsApp<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <!-- photo banner -->
+  <section class="ab2-banner-wrap" aria-label="Watch on Instagram">
+    <div class="ab2-wrap">
+      <a class="ab2-banner" href="https://instagram.com/jasonthecatguy" target="_blank" rel="noopener">
+        <img src="img/breeds/british-shorthair-2.webp" alt="Two British Shorthair cats, one chocolate and one blue" loading="lazy">
+        <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="cap">Watch life with my cats on Instagram</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- what I do -->
+  <section class="ab2-do" aria-labelledby="ab2DoT">
+    <div class="ab2-wrap">
+      <p class="ab2-k center">What I do</p>
+      <h2 id="ab2DoT">How I can help you and your cat</h2>
+      <div class="ab2-do-grid">
+        <a href="#new-to-cats"><small>01</small><b>New to cat parenting</b><span>A simple road map from choosing a cat to daily care.</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+        <a href="#buy-a-cat"><small>02</small><b>Buy a cat</b><span>Healthy local and imported breeds, with honest prices.</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+        <a href="#book"><small>03</small><b>Book a consultation</b><span>Talk to me about care, behaviour or choosing a breed.</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+        <a href="#shop"><small>04</small><b>Food, treats and toys</b><span>The products I trust, from my catalogue.</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
       </div>
     </div>
   </section>
