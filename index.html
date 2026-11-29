@@ -197,6 +197,8 @@ img{display:block;max-width:100%}
 .card{background:var(--white);border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:12px}
 .card .pic{background:var(--paper);border-radius:16px;aspect-ratio:1;max-width:100%;display:grid;place-items:center;color:var(--peach);position:relative}
 .card .pic svg{width:44%;height:auto}
+.card .pic{background:#fff;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:contain;padding:8%;display:block}
 .card .badge{position:absolute;top:10px;left:10px;background:var(--yellow);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 9px}
 .card .meta{padding:0 6px;display:grid;gap:2px}
 .card .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);font-weight:700}
@@ -308,7 +310,8 @@ img{display:block;max-width:100%}
 .dh h3{font-size:28px}
 .items{flex:1;overflow:auto}
 .it{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--hair)}
-.it .nm{min-width:0;font-weight:700;font-size:14px}
+.it-img{width:44px;height:44px;border-radius:10px;object-fit:contain;background:#fff;flex:0 0 auto}
+.it .nm{flex:1;min-width:0;font-weight:700;font-size:14px}
 .it .nm span{display:block;color:var(--gray);font-weight:500;font-size:13px}
 .it .q{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
 .it .q button{width:28px;height:28px;border-radius:50%;border:0;background:var(--mist);cursor:pointer}
@@ -1197,6 +1200,17 @@ details[open] > summary .chev{transform:rotate(180deg)}
 .wa-cat-btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#06301A;font-weight:700;font-size:14.5px;border-radius:999px;padding:12px 20px;box-shadow:inset 0 1px 0 rgb(255 255 255 / .45), 0 8px 18px rgb(37 211 102 / .3);transition:transform .2s}
 .wa-cat-btn:hover{transform:translateY(-2px)}
 @media (max-width:560px){.wa-cat-btn{width:100%;justify-content:center}}
+@media (max-width:560px){
+  #grid.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #grid .card{padding:8px;gap:8px;border-radius:18px}
+  #grid .card .pic{border-radius:12px}
+  #grid .card .meta{padding:0 4px}
+  #grid .card .k{font-size:9.5px}
+  #grid .card h3{font-size:13px;line-height:1.25}
+  #grid .card .row{padding-left:4px}
+  #grid .card .price{font-size:14px}
+  #grid .add{width:32px;height:32px}
+}
 /* cards glide in from the left when a collection comes into view */
 .cv-track.slide .brd{animation:slidein .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes slidein{from{transform:translateX(-70px);opacity:.35}to{transform:none;opacity:1}}
@@ -1283,8 +1297,8 @@ details[open] > summary .chev{transform:rotate(180deg)}
       <h2 class="lead-h">Find the <span class="sq">perfect accessory</span> for your cat!</h2>
       <form id="finder">
         <label for="fAge"><span>Your cat</span><select id="fAge"><option>Kitten</option><option selected>Adult cat</option><option>Senior cat</option></select></label>
-        <label for="fNeed"><span>Looking for</span><select id="fNeed"><option value="All">Anything</option><option value="Toys">Play</option><option value="Accessories">Style &amp; safety</option><option value="Essentials">Everyday care</option><option value="Merch">Merch for me</option></select></label>
-        <label for="fBudget"><span>Budget</span><select id="fBudget"><option value="999999">Any budget</option><option value="5000">Up to ₦5,000</option><option value="12500">Up to ₦12,500</option><option value="25000">Up to ₦25,000</option></select></label>
+        <label for="fNeed"><span>Looking for</span><select id="fNeed"><option value="All">Anything</option><option value="Food">Food</option><option value="Treats">Treats</option><option value="Toys and catnip">Toys and catnip</option><option value="Litter and grooming">Litter and grooming</option><option value="Accessories">Accessories</option></select></label>
+        <label for="fBudget"><span>Budget</span><select id="fBudget"><option value="999999">Any budget</option><option value="7000">Up to ₦7,000</option><option value="15000">Up to ₦15,000</option><option value="35000">Up to ₦35,000</option><option value="100000">Up to ₦100,000</option></select></label>
         <button class="pill y" type="submit">Find it<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       </form>
     </div>
@@ -1376,41 +1390,10 @@ details[open] > summary .chev{transform:rotate(180deg)}
       <p class="found" id="found" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
       <div class="wa-cat"><div><b>See everything we sell</b><span>Our full range of accessories, toys and essentials, with today's prices, is in our WhatsApp catalogue.</span></div><a class="wa-cat-btn" href="https://wa.me/c/2347064847573" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>View full catalogue on WhatsApp</a></div>
-      <p class="fine">Sample products and prices. Swap in your real stock and product photos.</p>
     </div>
   </section>
 
-  <!-- PRODUCT DETAIL -->
-  <section class="pdp" id="pdp">
-    <div class="wrap">
-      <p class="crumb">Home / Products / Accessories / Ankara Breakaway Collar</p>
-      <h2 class="wide">Ankara Collar</h2>
-      <p class="desc">Handmade from Ankara fabric, with a safety buckle that snaps open if your cat gets caught. Comes with a bell and a name-tag ring.</p>
-      <div class="p-grid">
-        <div class="ring" aria-hidden="true"><svg viewBox="0 0 150 150"><defs><path id="circ" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs><text font-family="Archivo, sans-serif" font-size="12.5" font-weight="800" letter-spacing="3" fill="var(--ink)"><textPath href="#circ">HANDMADE IN NIGERIA ✳ HANDMADE IN NIGERIA ✳</textPath></text><path d="M64 70l6 6 6-6M75 62v14" stroke="var(--coral)" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
-        <div class="p-art">
-          <svg viewBox="0 0 520 320" role="img" aria-label="Illustration of an Ankara-pattern collar with a gold bell">
-            <defs><pattern id="ank" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="var(--peach)"/><circle cx="20" cy="20" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="var(--slate)"/><path d="M0 0l8 8M40 0l-8 8M0 40l8-8M40 40l-8-8" stroke="var(--coral)" stroke-width="3"/></pattern></defs>
-            <ellipse cx="260" cy="150" rx="210" ry="92" fill="none" stroke="url(#ank)" stroke-width="44"/>
-            <rect x="224" y="214" width="72" height="40" rx="10" fill="var(--slate)"/>
-            <circle cx="260" cy="286" r="26" fill="var(--yellow)"/><path d="M246 290h28" stroke="var(--slate)" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="buy">
-          <span class="price">₦4,500 – ₦5,500</span>
-          <span class="lbl">Size</span>
-          <div class="sizes" role="group" aria-label="Collar size">
-            <button type="button" id="sz-s" aria-pressed="false">S</button>
-            <button type="button" id="sz-m" aria-pressed="true">M</button>
-            <button type="button" id="sz-l" aria-pressed="false">L</button>
-          </div>
-          <span class="lbl">Quantity</span>
-          <div class="qty"><button type="button" id="qm" aria-label="Decrease quantity">−</button><output id="qo">1</output><button type="button" id="qp" aria-label="Increase quantity">+</button></div>
-          <button class="pill y" type="button" id="addF">Add to bag<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-        </div>
-      </div>
-    </div>
-  </section>
+
 </main>
 
 <!-- BUY A CAT VIEW -->
@@ -1630,13 +1613,13 @@ details[open] > summary .chev{transform:rotate(180deg)}
           <p class="nc-p">Get these ready before your cat comes home, so the first day is calm. Your ticks are saved on this device.</p>
           <div class="kit-prog"><div class="bar"><i id="kitBar"></i></div><span id="kitCount">0 of 8 ready</span></div>
           <ul class="kit" id="kitList">
-            <li><label for="kit-bowls"><input type="checkbox" id="kit-bowls" data-kit="bowls"><span class="box" aria-hidden="true"></span><span class="tx"><b>Food and water bowls</b><small>Ceramic or steel. Keep water away from the food.</small></span></label><a href="#shop" class="kit-shop" data-cat="Essentials">Shop</a></li>
-            <li><label for="kit-food"><input type="checkbox" id="kit-food" data-kit="food"><span class="box" aria-hidden="true"></span><span class="tx"><b>Kitten or cat food</b><small>Ask what they ate before and keep it the same for the first week.</small></span></label><a href="#shop" class="kit-shop" data-cat="Essentials">Shop</a></li>
-            <li><label for="kit-litter"><input type="checkbox" id="kit-litter" data-kit="litter"><span class="box" aria-hidden="true"></span><span class="tx"><b>Litter box and litter</b><small>One box per cat, plus one extra.</small></span></label><a href="#shop" class="kit-shop" data-cat="Essentials">Shop</a></li>
-            <li><label for="kit-post"><input type="checkbox" id="kit-post" data-kit="post"><span class="box" aria-hidden="true"></span><span class="tx"><b>Scratching post</b><small>Saves your sofa. Put it near where they sleep.</small></span></label><a href="#shop" class="kit-shop" data-cat="Toys">Shop</a></li>
+            <li><label for="kit-bowls"><input type="checkbox" id="kit-bowls" data-kit="bowls"><span class="box" aria-hidden="true"></span><span class="tx"><b>Food and water bowls</b><small>Ceramic or steel. Keep water away from the food.</small></span></label><a href="#shop" class="kit-shop" data-cat="Accessories">Shop</a></li>
+            <li><label for="kit-food"><input type="checkbox" id="kit-food" data-kit="food"><span class="box" aria-hidden="true"></span><span class="tx"><b>Kitten or cat food</b><small>Ask what they ate before and keep it the same for the first week.</small></span></label><a href="#shop" class="kit-shop" data-cat="Food">Shop</a></li>
+            <li><label for="kit-litter"><input type="checkbox" id="kit-litter" data-kit="litter"><span class="box" aria-hidden="true"></span><span class="tx"><b>Litter box and litter</b><small>One box per cat, plus one extra.</small></span></label><a href="#shop" class="kit-shop" data-cat="Litter and grooming">Shop</a></li>
+            <li><label for="kit-post"><input type="checkbox" id="kit-post" data-kit="post"><span class="box" aria-hidden="true"></span><span class="tx"><b>Scratching post</b><small>Saves your sofa. Put it near where they sleep.</small></span></label><a href="#shop" class="kit-shop" data-cat="Toys and catnip">Shop</a></li>
             <li><label for="kit-carrier"><input type="checkbox" id="kit-carrier" data-kit="carrier"><span class="box" aria-hidden="true"></span><span class="tx"><b>Travel carrier</b><small>For vet visits and the trip home.</small></span></label><a href="#shop" class="kit-shop" data-cat="Accessories">Shop</a></li>
-            <li><label for="kit-toys"><input type="checkbox" id="kit-toys" data-kit="toys"><span class="box" aria-hidden="true"></span><span class="tx"><b>Toys</b><small>A wand toy and a few small balls are enough to start.</small></span></label><a href="#shop" class="kit-shop" data-cat="Toys">Shop</a></li>
-            <li><label for="kit-bed"><input type="checkbox" id="kit-bed" data-kit="bed"><span class="box" aria-hidden="true"></span><span class="tx"><b>A soft bed or blanket</b><small>Cats also love a cardboard box.</small></span></label><a href="#shop" class="kit-shop" data-cat="Accessories">Shop</a></li>
+            <li><label for="kit-toys"><input type="checkbox" id="kit-toys" data-kit="toys"><span class="box" aria-hidden="true"></span><span class="tx"><b>Toys</b><small>A wand toy and a few small balls are enough to start.</small></span></label><a href="#shop" class="kit-shop" data-cat="Toys and catnip">Shop</a></li>
+            <li><label for="kit-bed"><input type="checkbox" id="kit-bed" data-kit="bed"><span class="box" aria-hidden="true"></span><span class="tx"><b>A soft bed or blanket</b><small>Cats also love a cardboard box.</small></span></label><a href="#shop" class="kit-shop" data-cat="Toys and catnip">Shop</a></li>
             <li><label for="kit-collar"><input type="checkbox" id="kit-collar" data-kit="collar"><span class="box" aria-hidden="true"></span><span class="tx"><b>Breakaway collar and name tag</b><small>The safety buckle snaps open if it gets caught.</small></span></label><a href="#shop" class="kit-shop" data-cat="Accessories">Shop</a></li>
           </ul>
         </div>
@@ -1762,12 +1745,7 @@ details[open] > summary .chev{transform:rotate(180deg)}
 </footer>
 
 <!-- Sticky buy bar (product detail) -->
-<div class="sticky" id="sticky" aria-hidden="true">
-  <div class="in">
-    <div class="nm"><span class="thumb"><svg width="22" height="22" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="44" r="26" fill="none" stroke="currentColor" stroke-width="9"/></svg></span><div>Ankara Breakaway Collar<span>₦4,500</span></div></div>
-    <button class="pill y" type="button" id="addS" tabindex="-1">Add to bag<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-  </div>
-</div>
+
 
 <div class="drawer" id="drawer" hidden>
   <div class="dp" role="dialog" aria-modal="true" aria-labelledby="bagT">
@@ -1781,14 +1759,39 @@ details[open] > summary .chev{transform:rotate(180deg)}
 
 <script>
 const PRODUCTS = [
-  {id:"collar",name:"Ankara Breakaway Collar",cat:"Accessories",price:4500,icon:"collar",badge:"New"},
-  {id:"tag",name:"Engraved Name Tag",cat:"Accessories",price:3500,icon:"tag"},
-  {id:"carrier",name:"Travel Carrier",cat:"Accessories",price:22000,icon:"carrier"},
-  {id:"bowl",name:"Ceramic Food Bowl",cat:"Essentials",price:8000,icon:"bowl"},
-  {id:"litter",name:"Clumping Litter, 10 kg",cat:"Essentials",price:12500,icon:"box"},
-  {id:"wand",name:"Feather Wand Toy",cat:"Toys",price:3000,icon:"wand"},
-  {id:"post",name:"Sisal Scratching Post",cat:"Toys",price:15000,icon:"post",badge:"Popular"},
-  {id:"tee",name:"Cats Are Family Tee",cat:"Merch",price:10000,icon:"tee"}
+  {id:"boreal-kitten",name:"Boreal Kitten Feed",cat:"Food",price:44000,img:"img/shop/boreal-kitten.webp"},
+  {id:"bioline-feast",name:"Bioline Natural Feast Treat",cat:"Treats",price:8500,img:"img/shop/bioline-feast.webp"},
+  {id:"tunnel-toy",name:"Tunnel Cat Toy",cat:"Toys and catnip",price:18000,img:"img/shop/tunnel-toy.webp"},
+  {id:"bioline-biscuits",name:"Bioline Catnip Biscuits",cat:"Treats",price:6500,img:"img/shop/bioline-biscuits.webp"},
+  {id:"wampy-salmon",name:"Wampy Salmon Cat Treat",cat:"Treats",price:5000,img:"img/shop/wampy-salmon.webp"},
+  {id:"tesco-tasty",name:"Tesco Tasty Cat Treat",cat:"Treats",price:6800,img:"img/shop/tesco-tasty.webp"},
+  {id:"dreamies-creamy",name:"Dreamies Creamy Cat Treat",cat:"Treats",price:6800,img:"img/shop/dreamies-creamy.webp"},
+  {id:"jungle-krema",name:"Jungle Krema Kedi Odulleri Treat",cat:"Treats",price:8500,img:"img/shop/jungle-krema.webp"},
+  {id:"bioline-lickable",name:"Bioline Lickable Creamy Treats",cat:"Treats",price:6500,img:"img/shop/bioline-lickable.webp"},
+  {id:"jungle-lickable",name:"Jungle Lickable Creamy Treats",cat:"Treats",price:5800,img:"img/shop/jungle-lickable.webp"},
+  {id:"inaba-churu",name:"Inaba Churu Cat Treats",cat:"Treats",price:3800,img:"img/shop/inaba-churu.webp"},
+  {id:"bioline-treats",name:"Bioline Cat Treats",cat:"Treats",price:6500,img:"img/shop/bioline-treats.webp"},
+  {id:"pawsome-pockets",name:"Pawsome Pockets Cat Treat",cat:"Treats",price:6800,img:"img/shop/pawsome-pockets.webp"},
+  {id:"haisenpet",name:"Haisenpet Cat Feed",cat:"Food",price:33000,img:"img/shop/haisenpet.webp"},
+  {id:"quick-litter",name:"Quick Litter Sand",cat:"Litter and grooming",price:29000,img:"img/shop/quick-litter.webp"},
+  {id:"jungle-pate",name:"Jungle Pate Kitten Feed, Pack of 32",cat:"Food",price:45000,img:"img/shop/jungle-pate.webp"},
+  {id:"felicia-29",name:"Felicia Kitten Feed",cat:"Food",price:29000,img:"img/shop/felicia-29.webp"},
+  {id:"booster-dry",name:"Booster Dry Cat Feed",cat:"Food",price:29000,img:"img/shop/booster-dry.webp"},
+  {id:"drools-kitten",name:"Drools Kitten Feed",cat:"Food",price:32000,img:"img/shop/drools-kitten.webp"},
+  {id:"burgess-kitten",name:"Burgess Kitten Dry Food",cat:"Food",price:29000,img:"img/shop/burgess-kitten.webp"},
+  {id:"sheba-mega",name:"Sheba Kitten Feed (Mega Pack)",cat:"Food",price:75000,img:"img/shop/sheba-mega.webp"},
+  {id:"royal-canin-kitten",name:"Royal Canin Kitten Feed (4kg)",cat:"Food",price:95000,img:"img/shop/royal-canin-kitten.webp"},
+  {id:"felicia-26",name:"Felicia Kitten Feed",cat:"Food",price:26000,img:"img/shop/felicia-26.webp"},
+  {id:"cat-tree",name:"Cat Tree",cat:"Toys and catnip",price:36000,img:"img/shop/cat-tree.webp"},
+  {id:"cat-toy-bed",name:"Cat Toy",cat:"Toys and catnip",price:22000,img:"img/shop/cat-toy-bed.webp"},
+  {id:"bioline-matabi",name:"Bioline Matabi Catnip",cat:"Toys and catnip",price:8000,img:"img/shop/bioline-matabi.webp"},
+  {id:"nail-clipper",name:"Pet Nail Clipper",cat:"Litter and grooming",price:8000,img:"img/shop/nail-clipper.webp"},
+  {id:"carrier-bag",name:"Pet Carrier Bag",cat:"Accessories",price:23000,img:"img/shop/carrier-bag.webp"},
+  {id:"feeding-bowl",name:"Single Pet Feeding Bowl",cat:"Accessories",price:5000,img:"img/shop/feeding-bowl.webp"},
+  {id:"bioline-catnip",name:"Bioline Catnip",cat:"Toys and catnip",price:10000,img:"img/shop/bioline-catnip.webp"},
+  {id:"k9-shampoo",name:"K9 Pet Shampoo",cat:"Litter and grooming",price:15000,img:"img/shop/k9-shampoo.webp"},
+  {id:"paw-beam",name:"Paw Beam Cat Toy",cat:"Toys and catnip",price:12000,img:"img/shop/paw-beam.webp"},
+  {id:"grammys-catnip",name:"Grammy's Catnip",cat:"Toys and catnip",price:11000,img:"img/shop/grammys-catnip.webp"}
 ];
 const ICONS = {
   collar:'<circle cx="48" cy="44" r="26" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="48" cy="76" r="8" fill="var(--yellow)"/>',
@@ -1840,7 +1843,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 
 // Sticky buy bar while product detail is on screen
 const sticky = document.getElementById("sticky");
-new IntersectionObserver(es => es.forEach(e => sticky.classList.toggle("on", e.isIntersecting)), {threshold:.25}).observe(document.getElementById("pdp"));
+
 
 // Pledge
 document.getElementById("pledge").onclick = () => { document.getElementById("pledgeT").textContent = "Pledge taken. Thank you!"; };
@@ -1860,7 +1863,7 @@ function renderGrid(){
   const list = PRODUCTS.filter(p=>(filter==="All"||p.cat===filter) && p.price<=maxPrice);
   grid.innerHTML = list.length ? list.map(p=>`
     <article class="card">
-      <div class="pic">${p.badge?`<span class="badge">${p.badge}</span>`:""}<svg viewBox="0 0 96 96" aria-hidden="true">${ICONS[p.icon]}</svg></div>
+      <div class="pic">${p.badge?`<span class="badge">${p.badge}</span>`:""}<img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async"></div>
       <div class="meta"><span class="k">${p.cat}</span><h3>${p.name}</h3></div>
       <div class="row"><span class="price">${naira(p.price)}</span><button class="add" type="button" data-add="${p.id}" aria-label="Add ${p.name} to bag">${PLUS}</button></div>
     </article>`).join("") : '<p class="fine" style="grid-column:1/-1">Nothing matches yet. Try a bigger budget or another category.</p>';
@@ -1880,13 +1883,7 @@ document.getElementById("finder").addEventListener("submit", e => {
   document.getElementById("shop").scrollIntoView({behavior:"smooth"});
 });
 
-// Product detail
-let fq = 1; const qo = document.getElementById("qo");
-document.getElementById("qm").onclick = () => { fq=Math.max(1,fq-1); qo.textContent=fq; };
-document.getElementById("qp").onclick = () => { fq=Math.min(20,fq+1); qo.textContent=fq; };
-["s","m","l"].forEach(s=>document.getElementById("sz-"+s).onclick=()=>["s","m","l"].forEach(x=>document.getElementById("sz-"+x).setAttribute("aria-pressed",String(x===s))));
-document.getElementById("addF").onclick = () => addToBag("collar", fq);
-document.getElementById("addS").onclick = () => addToBag("collar", fq);
+
 
 // Bag
 const drawer = document.getElementById("drawer");
@@ -1897,7 +1894,7 @@ function renderBag(){
   document.getElementById("tot").textContent = naira(total);
   const box = document.getElementById("items");
   box.innerHTML = items.length ? items.map(i=>`
-    <div class="it"><div class="nm">${i.name}<span>${naira(i.price)}</span></div>
+    <div class="it"><img class="it-img" src="${i.img}" alt=""><div class="nm">${i.name}<span>${naira(i.price)}</span></div>
     <div class="q"><button type="button" data-d="${i.id}" aria-label="Remove one">−</button>${i.q}<button type="button" data-i="${i.id}" aria-label="Add one">+</button></div></div>`).join("")
     : '<p class="empty">Your bag is empty. Your cat deserves something nice.</p>';
   box.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{bag[b.dataset.i]++;save();renderBag();});
