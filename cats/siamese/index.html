@@ -3418,6 +3418,49 @@ footer.cf{position:relative;z-index:2}
 @media (max-width:760px){.cm-view .cm-h2-tx::before{right:0!important}}
 .cf-foot a[href^="mailto:"]{overflow-wrap:normal}
 .cf-foot{margin-top:14px;border-radius:clamp(22px,2.6vw,32px);background:rgb(249 250 244 / .9);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 1px 0 rgb(255 255 255 / .7) inset,0 10px 30px rgb(40 26 14 / .1);padding:clamp(24px,3vw,36px) clamp(18px,3vw,40px) 14px}
+
+/* booking sheet: live times from Google Calendar, pay with Bachs */
+.bks{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgb(20 10 4 / .55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}
+.bks[hidden]{display:none}
+.bks.on{opacity:1}
+.bks-p{position:relative;width:min(560px,100%);max-height:min(88vh,820px);overflow:auto;overscroll-behavior:contain;border-radius:30px;padding:28px 26px 24px;color:#1D1D1F;background:#FFFBF6;box-shadow:0 30px 80px rgb(0 0 0 / .35);transform:translateY(16px) scale(.98);transition:transform .3s cubic-bezier(.2,.9,.25,1.1)}
+.bks.on .bks-p{transform:none}
+.bks-x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgb(0 0 0 / .06);font-size:22px;line-height:1;color:#1D1D1F;cursor:pointer}
+.bks-x:hover{background:rgb(0 0 0 / .1)}
+.bks-k{font-size:14px;font-weight:600;color:#D9730D}
+.bks-h{margin:4px 44px 0 0;font-size:clamp(24px,3vw,30px);font-weight:600;letter-spacing:-0.03em;line-height:1.1}
+.bks-meta{margin-top:6px;font-size:15px;color:#6E6E73}
+.bks-l{display:block;margin:22px 0 10px;font-size:15px;font-weight:600}
+.bks-svc{width:100%;padding:13px 14px;border-radius:14px;border:1px solid #E3D9CE;background:#fff;font:inherit;font-size:16px;color:#1D1D1F}
+.bks-days,.bks-times{display:flex;flex-wrap:wrap;gap:8px}
+.bks-c{padding:10px 14px;border-radius:999px;border:1px solid #E3D9CE;background:#fff;font:inherit;font-size:15px;font-weight:500;color:#1D1D1F;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.bks-c:hover{border-color:#D9730D}
+.bks-c[aria-pressed="true"]{background:#D9730D;border-color:#D9730D;color:#fff}
+.bks-c:focus-visible,.bks-go:focus-visible,.bks-x:focus-visible{outline:3px solid #F5A35B;outline-offset:2px}
+.bks-days .bks-c{display:flex;flex-direction:column;align-items:center;min-width:76px;border-radius:16px;padding:9px 12px;line-height:1.2}
+.bks-days .bks-c small{font-size:12px;font-weight:500;opacity:.75}
+.bks-note{margin-top:10px;font-size:14px;color:#6E6E73}
+.bks-f{display:grid;gap:10px}
+.bks-f input,.bks-f textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid #E3D9CE;background:#fff;font:inherit;font-size:16px;color:#1D1D1F;box-sizing:border-box}
+.bks-f textarea{min-height:76px;resize:vertical}
+.bks-f input:focus,.bks-f textarea:focus,.bks-svc:focus{outline:2px solid #D9730D;outline-offset:0;border-color:transparent}
+.bks-agree{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:#3A3A3C;line-height:1.4}
+.bks-agree input{margin-top:3px;accent-color:#D9730D;width:18px;height:18px;flex:0 0 auto}
+.bks-sum{margin-top:18px;padding:14px 16px;border-radius:16px;background:#F6EDE3;font-size:15px;line-height:1.45}
+.bks-sum b{font-weight:600}
+.bks-go{width:100%;margin-top:16px;padding:16px;border:0;border-radius:999px;background:#D9730D;color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.bks-go:disabled{background:#E6C7A8;cursor:not-allowed}
+.bks-err{margin-top:12px;font-size:14px;color:#B42318}
+.bks-safe{margin-top:10px;text-align:center;font-size:13px;color:#8E8E93}
+.bks-sk{display:inline-block;width:90px;height:40px;border-radius:999px;background:linear-gradient(90deg,#F1E7DC,#FAF3EB,#F1E7DC);background-size:200% 100%;animation:bksk 1.2s linear infinite}
+@keyframes bksk{to{background-position:-200% 0}}
+.bkg-done{max-width:760px;margin:0 auto clamp(10px,2vw,20px);padding:20px 24px;border-radius:24px;text-align:center;font-size:17px;line-height:1.45}
+.bkg-done b{display:block;font-size:22px;margin-bottom:4px}
+@media (max-width:640px){
+  .bks{place-items:end center;padding:0}
+  .bks-p{width:100%;max-height:92vh;border-radius:26px 26px 0 0;padding:24px 18px calc(18px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.bks,.bks-p{transition:none}.bks-sk{animation:none}}
 /* cards glide in from the left when a collection comes into view */
 .cv-track.slide .brd{animation:slidein .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes slidein{from{transform:translateX(-70px);opacity:.35}to{transform:none;opacity:1}}
@@ -3860,6 +3903,8 @@ footer.cf{position:relative;z-index:2}
     <div class="bkg-chips"><span>Google Meet</span><span>Mon&ndash;Fri, 11:30am&ndash;5pm</span><span>Secure payment</span></div>
   </section>
 
+  <div class="bkg-done glass" id="bkgDone" role="status" hidden></div>
+
   <section class="bkg-sec" id="bkgSessions" aria-labelledby="bkgSessT">
     <h2 id="bkgSessT" class="bkg-h">Choose your session.</h2>
     <div class="bkg-grid" id="bkServices"></div>
@@ -3879,7 +3924,7 @@ footer.cf{position:relative;z-index:2}
         <p class="bkg-next-k">Next available</p>
         <p class="bkg-next" id="bkgNext"></p>
         <p class="bkg-next-t">⏰ 11:30 AM &ndash; 5:00 PM</p>
-        <a class="bkg-btn" href="https://kindlybook.me/Jasonthecatguy" target="_blank" rel="noopener">Book a time</a>
+        <button type="button" class="bkg-btn" data-bk-open style="border:0;font:inherit;font-weight:600;font-size:15px;cursor:pointer">Book a time</button>
       </div>
     </div>
     <div class="bkg-me glass">
@@ -3908,6 +3953,37 @@ footer.cf{position:relative;z-index:2}
       </ul>
     </details>
   </section>
+</div>
+
+<!-- BOOKING SHEET -->
+<div class="bks" id="bkSheet" hidden>
+  <div class="bks-p" role="dialog" aria-modal="true" aria-labelledby="bksT">
+    <button type="button" class="bks-x" id="bksX" aria-label="Close">&times;</button>
+    <p class="bks-k">Book a consultation</p>
+    <h2 class="bks-h" id="bksT">Choose a time</h2>
+    <p class="bks-meta" id="bksMeta"></p>
+    <label class="bks-l" for="bksSvc">Session</label>
+    <select class="bks-svc" id="bksSvc"></select>
+    <p class="bks-l" id="bksDayL">Day</p>
+    <div class="bks-days" id="bksDays" role="group" aria-labelledby="bksDayL"></div>
+    <p class="bks-l" id="bksTimeL">Time <span style="font-weight:400;color:#8E8E93">(Lagos time)</span></p>
+    <div class="bks-times" id="bksTimes" role="group" aria-labelledby="bksTimeL"></div>
+    <p class="bks-note" id="bksNote" hidden></p>
+    <form id="bksForm" novalidate>
+      <p class="bks-l">Your details</p>
+      <div class="bks-f">
+        <input id="bksName" name="name" autocomplete="name" placeholder="Full name" required maxlength="80">
+        <input id="bksEmail" name="email" type="email" autocomplete="email" placeholder="Email (your Meet link is sent here)" required maxlength="120">
+        <input id="bksPhone" name="phone" type="tel" autocomplete="tel" placeholder="WhatsApp number (optional)" maxlength="30">
+        <textarea id="bksNotes" name="notes" placeholder="Tell Jason a little about your cat and what you need help with (optional)" maxlength="600"></textarea>
+      </div>
+      <label class="bks-agree"><input type="checkbox" id="bksAgree" required><span>I agree to the booking policy: payment confirms the booking and is non-refundable; rescheduling is possible up to 12&ndash;24 hours before.</span></label>
+      <div class="bks-sum" id="bksSum" hidden></div>
+      <button type="submit" class="bks-go" id="bksGo" disabled>Continue to payment</button>
+      <p class="bks-err" id="bksErr" role="alert" hidden></p>
+      <p class="bks-safe">🔒 Secure payment by Bachs. Your time is held for 30 minutes while you pay.</p>
+    </form>
+  </div>
 </div>
 
 <!-- ABOUT JASON VIEW -->
@@ -4588,19 +4664,19 @@ document.getElementById("cvAsk2").href = "https://wa.me/2347064847573?text=" + e
 renderGroups();
 
 
-// ===================== BOOK A CONSULTATION (real services from Kindlybook) =====================
-const BK_URL = "https://kindlybook.me/Jasonthecatguy";
+// ===================== BOOK A CONSULTATION (live times from Google Calendar, payment by Bachs) =====================
+const BK_API = "https://jasonthecatguy-booking.jasonthecatguy.workers.dev";
 const BK_SERVICES = [
-  {icon:"🐱", name:"First-Time Cat Owner Session", mins:30, fee:25000, desc:"&ldquo;I just got a cat, what do I do?&rdquo; Setup, routines, myths and what to expect."},
-  {icon:"🍼", name:"Kitten Care &amp; Weaning Guidance", mins:30, fee:15000, desc:"Feeding schedules, deworming timelines, vaccinations and hygiene."},
-  {icon:"🥣", name:"Nutrition &amp; Feeding Plan Review", mins:30, fee:15000, desc:"A review of your cat&rsquo;s diet and feeding routine. Spot the gaps, fix common mistakes and build a practical plan for health and weight. Great for picky eaters and diet changes."},
-  {icon:"🧠", name:"Behavioural Correction and Training", mins:30, fee:25000, desc:"Fix behaviour problems with clear, customised guidance, from litter training to aggression and destructive habits."},
-  {icon:"🐾", name:"Breeding Consultation", mins:60, fee:85000, desc:"For owners interested in breeding: breed selection, mating timelines, kitten care and best practices for healthy, well-managed litters."}
+  {id:"first-time", icon:"🐱", name:"First-Time Cat Owner Session", mins:30, fee:25000, desc:"&ldquo;I just got a cat, what do I do?&rdquo; Setup, routines, myths and what to expect."},
+  {id:"kitten", icon:"🍼", name:"Kitten Care &amp; Weaning Guidance", mins:30, fee:15000, desc:"Feeding schedules, deworming timelines, vaccinations and hygiene."},
+  {id:"nutrition", icon:"🥣", name:"Nutrition &amp; Feeding Plan Review", mins:30, fee:15000, desc:"A review of your cat&rsquo;s diet and feeding routine. Spot the gaps, fix common mistakes and build a practical plan for health and weight. Great for picky eaters and diet changes."},
+  {id:"behaviour", icon:"🧠", name:"Behavioural Correction and Training", mins:30, fee:25000, desc:"Fix behaviour problems with clear, customised guidance, from litter training to aggression and destructive habits."},
+  {id:"breeding", icon:"🐾", name:"Breeding Consultation", mins:60, fee:85000, desc:"For owners interested in breeding: breed selection, mating timelines, kitten care and best practices for healthy, well-managed litters."}
 ];
 (() => {
   const g = document.getElementById("bkServices"); if (!g) return;
   const glow = ["#F59E0B","#D9730D","#E8841C","#C2410C","#F2A33A"];
-  g.innerHTML = BK_SERVICES.map((x, i) => `<article class="bkg-card glass" style="--glow:${glow[i % glow.length]}"><h3>${x.name}</h3><p class="bkg-desc">${x.desc}</p><div class="bkg-foot"><span class="bkg-price">\u20a6${x.fee.toLocaleString("en-NG")}<small>${x.mins} min</small></span><a class="bkg-pill bkg-pill-s" href="${BK_URL}" target="_blank" rel="noopener" aria-label="Book ${x.name.replace(/&amp;/g,"&")}"><span>Book</span><i aria-hidden="true"></i></a></div></article>`).join("");
+  g.innerHTML = BK_SERVICES.map((x, i) => `<article class="bkg-card glass" style="--glow:${glow[i % glow.length]}"><h3>${x.name}</h3><p class="bkg-desc">${x.desc}</p><div class="bkg-foot"><span class="bkg-price">\u20a6${x.fee.toLocaleString("en-NG")}<small>${x.mins} min</small></span><button type="button" class="bkg-pill bkg-pill-s" data-bk-open="${x.id}" style="border:1px solid rgb(255 255 255 / .3);font-family:inherit;cursor:pointer" aria-label="Book ${x.name.replace(/&amp;/g,"&")}"><span>Book</span><i aria-hidden="true"></i></button></div></article>`).join("");
   // calendar widget: current month, weekdays available
   const now = new Date(), y = now.getFullYear(), m = now.getMonth();
   document.getElementById("bkgToday").textContent = now.toLocaleDateString("en-GB",{month:"short", day:"numeric"}).toUpperCase().replace(/(\d+) (\w+)/,"$2 $1");
@@ -4616,6 +4692,105 @@ const BK_SERVICES = [
   if (mins >= 16 * 60 + 30 || next.getDay() === 0 || next.getDay() === 6) { do { next.setDate(next.getDate() + 1); } while (next.getDay() === 0 || next.getDay() === 6); }
   document.getElementById("bkgNext").textContent = next.toDateString() === now.toDateString() ? "Today" : next.toLocaleDateString("en-GB",{weekday:"long", day:"numeric", month:"short"});
   document.querySelectorAll("[data-bkjump]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth", block:"start"}); }));
+})();
+
+// Booking sheet
+(() => {
+  const $ = id => document.getElementById(id);
+  const sheet = $("bkSheet"); if (!sheet) return;
+  const svcSel = $("bksSvc"), daysEl = $("bksDays"), timesEl = $("bksTimes"), note = $("bksNote"), form = $("bksForm"), go = $("bksGo"), err = $("bksErr"), sum = $("bksSum");
+  const plain = t => t.replace(/&amp;/g, "&");
+  const naira = n => "₦" + n.toLocaleString("en-NG");
+  svcSel.innerHTML = BK_SERVICES.map(x => `<option value="${x.id}">${plain(x.name)} · ${x.mins} min · ${naira(x.fee)}</option>`).join("");
+  // Lagos is UTC+1 all year
+  const lagos = iso => new Date(Date.parse(iso) + 3600e3);
+  const dayKey = iso => lagos(iso).toISOString().slice(0, 10);
+  const timeLabel = iso => { const d = lagos(iso), h = d.getUTCHours(), m = d.getUTCMinutes(); return `${(h % 12) || 12}:${String(m).padStart(2, "0")}${h < 12 ? "am" : "pm"}`; };
+  const dayLabel = k => { const d = new Date(k + "T12:00:00Z"); return { wd: d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }), dm: d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }), long: d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }) }; };
+  let slots = [], day = null, start = null, lastFocus = null, req = 0;
+  const svc = () => BK_SERVICES.find(x => x.id === svcSel.value);
+  const showNote = t => { note.hidden = !t; note.textContent = t || ""; };
+  const refresh = () => {
+    const ok = start && $("bksName").value.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("bksEmail").value.trim()) && $("bksAgree").checked;
+    go.disabled = !ok;
+    const s = svc();
+    if (start) { sum.hidden = false; sum.innerHTML = `<b>${plain(s.name)}</b><br>${dayLabel(dayKey(start)).long}, ${timeLabel(start)} (Lagos time) · ${s.mins} min on Google Meet<br>Total: <b>${naira(s.fee)}</b>`; }
+    else sum.hidden = true;
+    go.textContent = start ? `Continue to payment · ${naira(s.fee)}` : "Pick a time to continue";
+  };
+  const chip = (label, pressed, extra = "") => `<button type="button" class="bks-c" aria-pressed="${pressed}" ${extra}>${label}</button>`;
+  const renderTimes = () => {
+    const list = slots.filter(x => dayKey(x) === day);
+    timesEl.innerHTML = list.map(x => chip(timeLabel(x), x === start, `data-t="${x}"`)).join("");
+    refresh();
+  };
+  const renderDays = () => {
+    const keys = [...new Set(slots.map(dayKey))];
+    if (!keys.length) { daysEl.innerHTML = ""; timesEl.innerHTML = ""; showNote("No free times in the next few days. Please check back soon, or message Jason on WhatsApp."); refresh(); return; }
+    showNote("");
+    if (!keys.includes(day)) day = keys[0];
+    daysEl.innerHTML = keys.map(k => { const l = dayLabel(k); return chip(`${l.wd}<small>${l.dm}</small>`, k === day, `data-d="${k}" aria-label="${l.long}"`); }).join("");
+    renderTimes();
+  };
+  const load = async () => {
+    const my = ++req; start = null; slots = []; err.hidden = true;
+    daysEl.innerHTML = '<span class="bks-sk"></span><span class="bks-sk"></span><span class="bks-sk"></span>'; timesEl.innerHTML = ""; showNote(""); refresh();
+    try {
+      const r = await fetch(`${BK_API}/slots?service=${encodeURIComponent(svcSel.value)}`, { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json(); if (my !== req) return;
+      slots = j.slots || []; renderDays();
+    } catch (e) {
+      if (my !== req) return;
+      daysEl.innerHTML = ""; showNote("We couldn’t load the calendar just now. Please try again in a moment, or message Jason on WhatsApp.");
+    }
+  };
+  daysEl.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (!b) return; day = b.dataset.d; start = null; renderDays(); });
+  timesEl.addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b) return; start = b.dataset.t; renderTimes(); });
+  svcSel.addEventListener("change", load);
+  form.addEventListener("input", refresh); form.addEventListener("change", refresh);
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); if (go.disabled) return;
+    err.hidden = true; go.disabled = true; go.textContent = "Holding your time…";
+    try {
+      const r = await fetch(`${BK_API}/book`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ service: svcSel.value, start, name: $("bksName").value, email: $("bksEmail").value, phone: $("bksPhone").value, notes: $("bksNotes").value }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.checkout_url) { go.textContent = "Opening secure payment…"; location.href = j.checkout_url; return; }
+      if (j.error === "slot_taken" || j.error === "slot_not_offered") { err.textContent = "Sorry, someone just took that time. Please pick another."; await load(); }
+      else if (j.error === "name_and_email_required") err.textContent = "Please enter your name and a valid email.";
+      else err.textContent = "Something went wrong. Please try again, or message Jason on WhatsApp.";
+    } catch (e2) { err.textContent = "Couldn’t connect. Please check your internet and try again."; }
+    err.hidden = false; refresh();
+  });
+  const close = () => { sheet.classList.remove("on"); document.documentElement.style.overflow = ""; setTimeout(() => { sheet.hidden = true; }, 250); lastFocus && lastFocus.focus(); };
+  const open = id => {
+    lastFocus = document.activeElement;
+    if (id && BK_SERVICES.some(x => x.id === id)) svcSel.value = id;
+    sheet.hidden = false; document.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(() => sheet.classList.add("on"));
+    $("bksX").focus(); load();
+  };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-bk-open]"); if (!b) return; e.preventDefault(); open(b.dataset.bkOpen); });
+  $("bksX").addEventListener("click", close);
+  sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
+  sheet.addEventListener("keydown", e => {
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;
+    const f = [...sheet.querySelectorAll("button,select,input,textarea")].filter(x => !x.disabled && x.offsetParent);
+    if (!f.length) return; const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  });
+  // Real "next available" from the calendar
+  fetch(`${BK_API}/slots?service=kitten`, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+    const f = j && j.slots && j.slots[0]; if (!f) return;
+    $("bkgNext").textContent = `${dayLabel(dayKey(f)).long.replace(/ \d{4}$/, "")}, ${timeLabel(f)}`;
+  }).catch(() => {});
+  // Back from Bachs
+  const q = new URLSearchParams(location.search), done = $("bkgDone");
+  if (q.has("booked")) { done.hidden = false; done.innerHTML = "<b>Thank you, you’re booked! 🎉</b>Your Google Calendar invite with the Meet link is on its way to your email. It can take a minute to arrive."; }
+  else if (q.has("cancelled")) { done.hidden = false; done.innerHTML = "<b>Payment not completed</b>Your session wasn’t booked. You can pick a time again whenever you’re ready."; }
+  if (done && !done.hidden) history.replaceState(history.state, "", location.pathname + location.hash);
 })();
 
 
