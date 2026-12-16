@@ -3586,7 +3586,7 @@ footer.cf{position:relative;z-index:2}
       <a class="mg-t mg-av" href="/consultation/"><span class="mg-in"><img class="mg-face" src="img/hero-jason3.webp" alt="" loading="lazy" decoding="async"><b>Talk to Jason</b><span>Expert advice</span><span>for your cat</span><small>From &#8358;15,000</small></span></a>
       <a class="mg-t mg-fd" href="/cats/"><span class="mg-in"><img class="mg-bg" src="img/breeds/british-shorthair-2.webp" alt="" loading="lazy" decoding="async"><img class="mg-blur" src="img/breeds/british-shorthair-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="mg-shade" aria-hidden="true"></span><span class="mg-row"><img src="img/breeds/ragdoll.webp" alt="" loading="lazy" decoding="async"><span><b>Buy a cat</b><small>Pedigree cats from &#8358;550,000</small></span></span></span></a>
       <a class="mg-t mg-fd" href="/new-to-cats/"><span class="mg-in"><img class="mg-bg" src="img/story/ginger-maine-kitten.webp" alt="" style="object-position:50% 72%" loading="lazy" decoding="async"><img class="mg-blur" src="img/story/ginger-maine-kitten.webp" style="object-position:50% 72%" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="mg-shade" aria-hidden="true"></span><span class="mg-row"><img src="img/story/kitten-white.webp" alt="" loading="lazy" decoding="async"><span><b>New to cats?</b><small>Your first cat, step by step</small></span></span></span></a>
-      <a class="mg-t mg-av" href="/community/"><span class="mg-in"><img class="mg-face" src="img/story/maine-selfie.webp" alt="" loading="lazy" decoding="async"><b>Join 35,000+</b><b>cat lovers</b><span>Our WhatsApp community</span><small>Join now</small></span></a>
+      <a class="mg-t mg-av" href="/community/"><span class="mg-in"><img class="mg-face" src="img/story/maine-selfie.webp" alt="" loading="lazy" decoding="async"><b>Join 35,000+</b><b>cat lovers</b><span>Across our social communities</span><small>Join now</small></span></a>
     </div>
   </section>
 
@@ -3597,7 +3597,7 @@ footer.cf{position:relative;z-index:2}
       <h2 id="hiT">The difference so far.</h2>
       <div class="jst-grid">
         <div class="jst-c"><b>500+</b><span>Cats adopted into loving homes</span></div>
-        <div class="jst-c"><b>35,000+</b><span>People in our social media community</span></div>
+        <div class="jst-c"><b>35,000+</b><span>Cat lovers across our social communities</span></div>
         <div class="jst-c"><b>1st</b><span>Cat caf&eacute; in Nigeria, the <a href="https://femiandifeoma.com" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px"><strong>Femi &amp; Ifeoma Cat Caf&eacute;</strong></a></span></div>
       </div>
       <div class="jst-dots" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -3830,7 +3830,7 @@ footer.cf{position:relative;z-index:2}
       <h1 id="cmT" class="cm-rot"><span class="cm-rot-in">Where cat lovers <span>finally belong.</span></span></h1>
       <p class="cm-sub">A WhatsApp group where you can ask about your cat&rsquo;s day-to-day care, and a cat caf&eacute; in Lagos where you can meet people and spend time with cats. Your cat haven.</p>
       <div class="cm-h2-btns"><a class="cm-btn" href="https://chat.whatsapp.com/HIwyJU6WwORDLuDbENmLXh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Join the WhatsApp group</a><a class="cm-btn2" href="#cmCafe" data-cmjump>Visit the caf&eacute;</a></div>
-      <p class="cm-h2-stat"><b>35,000+</b> cat lovers in our community</p>
+      <p class="cm-h2-stat"><b>35,000+</b> cat lovers across our social communities</p>
     </div>
     <figure class="cm-slice" aria-hidden="true">
       
@@ -5122,7 +5122,7 @@ document.querySelectorAll(".hq-card").forEach(c => c.addEventListener("pointermo
   const items = [
     {href:"#new-to-cats", img:"img/story/ginger-maine-kitten.webp", pos:"50% 62%", label:"New to cat parenting", cta:"Start the guide", text:"Everything for your <b>first cat</b>, step <b>by step</b>."},
     {href:"#buy-a-cat", img:"img/breeds/british-shorthair-2.webp", pos:"50% 40%", label:"Buy a cat", cta:"Browse cats", text:"Find your <b>perfect cat</b>: local or imported, <b>ready for home</b>."},
-    {href:"#community", img:"img/story/maine-coon-selfie.webp", pos:"50% 40%", label:"Join the cat community", cta:"Join now", text:"Meet <b>35,000+ cat lovers</b> across <b>Nigeria</b>."}
+    {href:"#community", img:"img/story/maine-coon-selfie.webp", pos:"50% 40%", label:"Join the cat community", cta:"Join now", text:"Meet <b>35,000+ cat lovers</b> across our social communities."}
   ];
   items.forEach(it => { const i = new Image(); i.src = it.img; });
   let i = 0, paused = false, busy = false;
@@ -5417,14 +5417,17 @@ function curHash(){ return PATHS ? (pathToHash(location.pathname) || (location.h
 function hrefKey(a){ const v = a.getAttribute("href") || ""; return v.startsWith("/") ? (pathToHash(v) || "#top") : v; }
 // Page switching: #buy-a-cat catalogue, #book booking, #new-to-cats guide, anything else the home page
 const mainEl = document.querySelector("main"), catsView = document.getElementById("catsView"), bookView = document.getElementById("bookView"), guideView = document.getElementById("guideView"), aboutView = document.getElementById("aboutView"), shopView = document.getElementById("shop"), learnView = document.getElementById("learnView"), communityView = document.getElementById("communityView");
+function toTop(){ const r = document.documentElement; r.style.scrollBehavior = "auto"; window.scrollTo(0, 0); requestAnimationFrame(() => { r.style.scrollBehavior = ""; }); }
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 function route(){
   if (PATHS && location.hash && hashToPath(location.hash) !== null) history.replaceState(null, "", hashToPath(location.hash));
   const h = curHash();
   const onCats = h === "#buy-a-cat" || h.startsWith("#cats/"), onBook = h === "#book", onGuide = h === "#new-to-cats", onAbout = h === "#about-me", onShop = h === "#shop", onLearn = h === "#learn" || h.startsWith("#learn/"), onComm = h === "#community";
   mainEl.hidden = onCats || onBook || onGuide || onAbout || onShop || onLearn || onComm; shopView.hidden = !onShop; learnView.hidden = !onLearn; communityView.hidden = !onComm; document.body.classList.toggle("on-comm", onComm); catsView.hidden = !onCats; bookView.hidden = !onBook; guideView.hidden = !onGuide; aboutView.hidden = !onAbout;
-  if (onCats) { window.scrollTo(0,0); renderBreeds(); if (h.startsWith("#cats/")) showBreed(h.slice(6)); }
-  else if (onLearn) { window.scrollTo(0,0); const slug = h.startsWith("#learn/") ? h.slice(7) : ""; document.getElementById("blList").hidden = !!slug; document.getElementById("blPost").hidden = !slug; if (slug) renderBlogPost(slug); else { renderBlogList(); } }
-  else if (onBook || onGuide || onAbout || onShop || onComm) { window.scrollTo(0,0); }
+  if (onCats) { toTop(); renderBreeds(); if (h.startsWith("#cats/")) showBreed(h.slice(6)); }
+  else if (onLearn) { toTop(); const slug = h.startsWith("#learn/") ? h.slice(7) : ""; document.getElementById("blList").hidden = !!slug; document.getElementById("blPost").hidden = !slug; if (slug) renderBlogPost(slug); else { renderBlogList(); } }
+  else if (onBook || onGuide || onAbout || onShop || onComm) { toTop(); }
+  else if (!h) { toTop(); }
   else if (h) { const el = document.querySelector(h); if (el) requestAnimationFrame(()=>el.scrollIntoView()); }
   if (!(onLearn && h.length > 7) && !onCats) document.title = PAGE_TITLES[h] || "Jasonthecatguy";
   if (onShop || onLearn || onComm) navLinks.forEach(a => a.setAttribute("aria-current", String(hrefKey(a) === (onShop ? "#shop" : onLearn ? "#learn" : "#community"))));
@@ -5451,7 +5454,7 @@ if (PATHS) {
 function go(p){
   if (p !== location.pathname || location.hash) history.pushState(null, "", p);
   dispatchEvent(new HashChangeEvent("hashchange"));
-  if (p === "/") window.scrollTo(0, 0);
+  if (!location.hash) toTop();
 }
 route();
 
