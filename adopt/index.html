@@ -147,7 +147,6 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
           <h3>Where his adoption stands</h3>
           <p>We&rsquo;re reviewing every application we received. We&rsquo;ll post updates here and contact the chosen adopter directly from +234 706 484 7573.</p>
         </div>
-        <a class="btn ghost" style="align-self:flex-start" href="https://femiandifeoma.com/book/" target="_blank" rel="noopener">Meet the caf&eacute; cats in person</a>
       </div>
     </article>
   </div>
@@ -170,7 +169,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
     </style>
     <div class="wrap">
       <h2 id="availT">Available for adoption now</h2>
-      <p class="sub">These cats are ready for a forever home. Apply online, or meet them first at the Femi &amp; Ifeoma Cat Caf&eacute; in Surulere.</p>
+      <p class="sub">These cats are ready for a forever home. Apply online, and we&rsquo;ll be in touch if you&rsquo;re a good match.</p>
       <div class="kgrid" id="kgrid" aria-busy="true"><div class="kempty">Loading the cats&hellip;</div></div>
     </div>
   </section>
@@ -182,8 +181,8 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
       <ol class="steps">
         <li><b>Apply</b><span>Tell us about yourself, your home and your experience with cats.</span></li>
         <li><b>We review</b><span>We read every application and may call you or ask a few more questions.</span></li>
-        <li><b>Meet and agree</b><span>If you&rsquo;re a good match, we confirm the details and you agree to give the cat a forever home, never to resell it.</span></li>
-        <li><b>Take your cat home</b><span>Lagos pickup is at the Femi &amp; Ifeoma Cat Caf&eacute; in Surulere. We&rsquo;ll stay in touch to help you settle in.</span></li>
+        <li><b>Get approved</b><span>If you&rsquo;re a good match, we approve your application and you agree to give the cat a forever home, never to resell it.</span></li>
+        <li><b>Meet and take your cat home</b><span>Approved adopters in Lagos meet their cat and collect them at the Femi &amp; Ifeoma Cat Caf&eacute; in Surulere. Outside Lagos, we&rsquo;ll arrange the handover with you.</span></li>
       </ol>
     </div>
   </section>
@@ -205,7 +204,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
           <img src="/img/story/cafe-sofa.webp" alt="Jason on an orange sofa in the cat caf&eacute; with cats around him" loading="lazy">
           <div class="in">
             <h3>Pickup at the caf&eacute;</h3>
-            <p>Adopters in Lagos collect their cat at the Femi &amp; Ifeoma Cat Caf&eacute;, Surulere.</p>
+            <p>Once approved, adopters in Lagos meet and collect their cat at the Femi &amp; Ifeoma Cat Caf&eacute;, Surulere.</p>
             <a class="btn light" style="align-self:flex-start;margin-top:6px" href="https://femiandifeoma.com" target="_blank" rel="noopener">Visit the caf&eacute; website</a>
           </div>
         </div>
@@ -281,7 +280,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
     return '<article class="kc"><div class="ph">' + (p ? '<img src="' + photo(p) + '" alt="' + esc(k.name) + '" loading="lazy">' : paw) + '</div>' +
       '<div class="kb"><h3>' + esc(k.name) + '</h3><p class="meta">' + meta + '</p><div class="acts">' +
       '<a class="btn" href="' + esc(apply(k.name)) + '" target="_blank" rel="noopener">Apply to adopt ' + esc(k.name) + '</a>' +
-      '<a class="btn ghost" href="https://femiandifeoma.com/book/" target="_blank" rel="noopener">Meet ' + esc(k.name) + ' at the caf&eacute;</a></div></div></article>';
+      '</div></div></article>';
   };
   const empty = (t, m) => '<div class="kempty"><b>' + t + '</b>' + m + '</div>';
   const show = d => {
