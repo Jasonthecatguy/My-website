@@ -174,6 +174,18 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
     </div>
   </section>
 
+  <section class="s" id="community-cats" aria-labelledby="commT">
+    <div class="wrap">
+      <h2 id="commT">Cats from our community</h2>
+      <p class="sub">Cats listed by people in Nigeria who need to rehome them. We review every listing, and our team vets every adopter before connecting you with the owner.</p>
+      <div class="kgrid" id="cgrid" aria-busy="true"><div class="kempty">Loading&hellip;</div></div>
+      <div class="card" style="margin-top:16px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+        <div><h3>Have a cat that needs a new home?</h3><p>List them here for free. We&rsquo;ll review your listing and help find the right adopter.</p></div>
+        <a class="btn" href="/adopt/list/">List a cat for free</a>
+      </div>
+    </div>
+  </section>
+
   <section class="s" aria-labelledby="howT">
     <div class="wrap">
       <h2 id="howT">How adoption works</h2>
@@ -296,9 +308,28 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
     grid.innerHTML = list.length ? list.map(card).join("") :
       empty("The next cat is coming soon", 'We introduce a new cat for adoption every week. <a href="https://chat.whatsapp.com/HIwyJU6WwORDLuDbENmLXh" target="_blank" rel="noopener">Join the WhatsApp group</a> to hear first.');
   };
+  // Community listings (approved in /adopt/admin/). Applications still come to our team first.
+  const LISTINGS = "https://script.google.com/macros/s/AKfycbwsn0u3fk96J5IvkOF9tetXyh4UAD9aDrcU30oOsluFsFW9G5ga_a53fRcP3-90-u34Ag/exec";
+  const cgrid = document.getElementById("cgrid");
+  const ccard = l => {
+    const p = (l.photos || [])[0], name = String(l.name || "");
+    const meta = [l.age, l.sex, l.breed, [l.area, l.city].filter(Boolean).join(", ")].filter(Boolean).map(esc).join(" · ");
+    const extra = [l.vaccinated && "Vaccinated: " + l.vaccinated, l.neutered && "Neutered: " + l.neutered].filter(Boolean).map(esc).join(" · ");
+    return '<article class="kc"><div class="ph">' + (p ? '<img src="' + photo(p) + '" alt="' + esc(name) + '" loading="lazy">' : paw) + '</div>' +
+      '<div class="kb"><h3>' + esc(name) + '</h3><p class="meta">' + meta + '</p>' + (extra ? '<p class="meta">' + extra + '</p>' : '') +
+      (l.personality ? '<p class="meta" style="color:var(--ink)">' + esc(String(l.personality).slice(0, 180)) + '</p>' : '') +
+      '<div class="acts"><a class="btn" href="' + esc(apply(name + " (community listing, " + (l.city || "") + ")")) + '" target="_blank" rel="noopener">Apply to adopt ' + esc(name) + '</a></div></div></article>';
+  };
+  const cempty = () => empty("No community listings right now", 'Know someone rehoming a cat? They can <a href="/adopt/list/">list it here for free</a>.');
+  const loadCommunity = () => {
+    if (!/^https:\/\/script\.google\.com\//.test(LISTINGS)) { cgrid.setAttribute("aria-busy", "false"); cgrid.innerHTML = cempty(); return; }
+    fetch(LISTINGS + "?action=listings", { cache: "no-store" })
+      .then(r => r.json()).then(d => { if (!d.ok) throw 0; const L = d.listings || []; cgrid.setAttribute("aria-busy", "false"); cgrid.innerHTML = L.length ? L.map(ccard).join("") : cempty(); })
+      .catch(() => { cgrid.setAttribute("aria-busy", "false"); cgrid.innerHTML = cempty(); });
+  };
   fetch(API + "?action=kittens", { cache: "no-store" })
-    .then(r => r.json()).then(d => { if (!d.ok) throw 0; show(d); })
-    .catch(() => { grid.setAttribute("aria-busy", "false"); grid.innerHTML = empty("We couldn&rsquo;t load the cats just now", 'Please refresh the page, or see them on <a href="https://femiandifeoma.com/adopt/" target="_blank" rel="noopener">the caf&eacute;&rsquo;s adoption page</a>.'); });
+    .then(r => r.json()).then(d => { if (!d.ok) throw 0; show(d); loadCommunity(); })
+    .catch(() => { grid.setAttribute("aria-busy", "false"); loadCommunity(); grid.innerHTML = empty("We couldn&rsquo;t load the cats just now", 'Please refresh the page, or see them on <a href="https://femiandifeoma.com/adopt/" target="_blank" rel="noopener">the caf&eacute;&rsquo;s adoption page</a>.'); });
 }
 </script>
 </body>
