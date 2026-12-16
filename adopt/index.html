@@ -166,6 +166,16 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
     .kc .btn.ghost{min-height:44px;font-size:15px}
     .kempty{grid-column:1/-1;background:#fff;border:1.5px dashed var(--hair);border-radius:24px;padding:28px;text-align:center;color:var(--soft)}
     .kempty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+    @media (max-width:600px){
+      .kgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+      .kc{border-radius:16px}
+      .kc .kb{padding:10px;gap:6px}
+      .kc h3{font-size:17px;line-height:1.15}
+      .kc .meta{font-size:12.5px;line-height:1.4}
+      .kc .kb p.meta + p.meta{display:none}
+      .kc .btn,.kc .btn.ghost{min-height:40px;padding:0 10px;font-size:13.5px;line-height:1.15;text-align:center}
+      .kempty{padding:20px 14px}
+    }
     </style>
     <div class="wrap">
       <h2 id="availT">Available for adoption now</h2>
