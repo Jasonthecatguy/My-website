@@ -3595,7 +3595,7 @@ footer.cf{position:relative;z-index:2}
       <div class="jst-grid">
         <div class="jst-c"><b>500+</b><span>Cats adopted into loving homes</span></div>
         <div class="jst-c"><b>35,000+</b><span>Cat lovers across our social communities</span></div>
-        <div class="jst-c"><b>1st</b><span>Cat caf&eacute; in Nigeria, the <a href="https://femiandifeoma.com" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px"><strong>Femi &amp; Ifeoma Cat Caf&eacute;</strong></a></span></div>
+        <div class="jst-c"><b>1st</b><span>Cat caf&eacute; in Nigeria, the <a href="https://femiandifeoma.com" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><strong>Femi &amp; Ifeoma Cat Caf&eacute;</strong></a></span></div>
       </div>
       <div class="jst-dots" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="jst-brands">
@@ -5039,8 +5039,8 @@ document.querySelectorAll(".jst").forEach(sec => {
   const ul = sec.querySelector(".jst-brands ul"); if (ul && !ul.dataset.dup) { ul.dataset.dup = 1; [...ul.children].forEach(li => { const k = li.cloneNode(true); k.setAttribute("aria-hidden","true"); ul.appendChild(k); }); }
   // numbers count up the first time they come into view (phones; on the home page, every screen)
   const nums = cards.map(c => c.querySelector("b"));
-  const run = b => { const m = b.textContent.match(/^([\d,]+)(.*)$/); if (!m) return; const end = +m[1].replace(/,/g,""), suf = m[2], t0 = performance.now();
-    const step = now => { const k = Math.min(1, (now - t0) / 1200), v = Math.round(end * (1 - Math.pow(1 - k, 3))); b.textContent = v.toLocaleString("en-US") + suf; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const run = b => { const m = b.textContent.match(/^([\d,]+)(.*)$/); if (!m || /^[a-z]/i.test(m[2])) return; const end = +m[1].replace(/,/g,""), suf = m[2], t0 = performance.now(); b.style.display = "inline-block"; b.style.minWidth = b.offsetWidth + "px";
+    const step = now => { const k = Math.min(1, (now - t0) / 1200), v = Math.round(end * (1 - Math.pow(1 - k, 3))); b.textContent = v.toLocaleString("en-US") + suf; if (k < 1) requestAnimationFrame(step); else b.style.minWidth = ""; }; requestAnimationFrame(step); };
   if ((mq.matches || home) && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), {threshold:.6});
     nums.forEach(b => io.observe(b));
@@ -5411,7 +5411,7 @@ function pathToHash(p){
   const m = p.match(/^\/(learn|cats)\/([\w-]+)\/$/); return m ? `#${m[1]}/${m[2]}` : "";
 }
 function curHash(){ return PATHS ? (pathToHash(location.pathname) || (location.hash && hashToPath(location.hash) === null ? location.hash : "")) : location.hash; }
-function hrefKey(a){ const v = a.getAttribute("href") || ""; return v.startsWith("/") ? (pathToHash(v) || "#top") : v; }
+function hrefKey(a){ const v = a.getAttribute("href") || ""; return v.startsWith("/") ? (v === "/" ? "#top" : (pathToHash(v) || v)) : v; }
 // Page switching: #buy-a-cat catalogue, #book booking, #new-to-cats guide, anything else the home page
 const mainEl = document.querySelector("main"), catsView = document.getElementById("catsView"), bookView = document.getElementById("bookView"), guideView = document.getElementById("guideView"), aboutView = document.getElementById("aboutView"), shopView = document.getElementById("shop"), learnView = document.getElementById("learnView"), communityView = document.getElementById("communityView");
 function toTop(){ const r = document.documentElement; r.style.scrollBehavior = "auto"; window.scrollTo(0, 0); requestAnimationFrame(() => { r.style.scrollBehavior = ""; }); }
