@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /adopt/admin/
+
+Sitemap: https://jasonthecatguy.com/sitemap.xml
