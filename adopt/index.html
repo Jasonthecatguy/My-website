@@ -117,18 +117,21 @@ img{display:block;max-width:100%}
 .stat{background:var(--stone);border-radius:28px;padding:28px;display:grid;align-content:center;gap:26px;text-align:center}
 .stat small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .stat b{display:block;margin-top:4px;font-size:clamp(36px,4vw,48px);font-weight:700;color:var(--brown);letter-spacing:-.02em}
-.feat{position:relative;border-radius:28px;overflow:hidden;min-height:300px;background:#3a2c22;color:#fff;display:flex;align-items:flex-end}
-.feat>.fimg{position:absolute;inset:0}
-.feat>.fimg img{width:100%;height:100%;object-fit:cover}
-.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(20 14 10 / .82) 0%,rgb(20 14 10 / .55) 45%,rgb(20 14 10 / .05) 100%)}
-.ftx{position:relative;z-index:1;padding:clamp(22px,3.5vw,36px);max-width:540px;display:grid;gap:10px}
+.feat{border-radius:28px;overflow:hidden;background:#2E2119;color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.ftx{padding:clamp(22px,3.5vw,36px);display:grid;gap:10px;align-content:center}
 .ftx h2{font-size:clamp(26px,3vw,34px);color:#fff}
 .ftx p{color:#EDE2D6;font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{background:rgb(255 255 255 / .16);border:1px solid rgb(255 255 255 / .25);padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.tags span{background:rgb(255 255 255 / .12);border:1px solid rgb(255 255 255 / .22);padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.fph{position:relative;min-height:340px;background:#4A3324}
+.fph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.thumbs{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;justify-content:flex-end}
+.thumbs button{width:56px;height:56px;padding:0;border-radius:14px;overflow:hidden;border:2px solid rgb(255 255 255 / .6);background:#4A3324;cursor:pointer;opacity:.85}
+.thumbs button[aria-pressed=true]{border-color:#fff;opacity:1;box-shadow:0 4px 14px rgb(0 0 0 / .35)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
 .status{justify-self:start;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1F5B3A;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
 .status i{width:8px;height:8px;border-radius:50%;background:#2E8A57}
-@media (max-width:760px){.duo{grid-template-columns:1fr}.stat{grid-template-columns:1fr 1fr;padding:22px}.feat{min-height:380px}.feat::after{background:linear-gradient(180deg,rgb(20 14 10 / 0) 20%,rgb(20 14 10 / .88) 85%)}}
+@media (max-width:760px){.duo{grid-template-columns:1fr}.stat{grid-template-columns:1fr 1fr;padding:22px}.feat{grid-template-columns:1fr}.fph{order:-1;min-height:0;aspect-ratio:4/4.2}}
 </style>
 <div class="wrap duo">
   <div class="stat">
@@ -136,13 +139,20 @@ img{display:block;max-width:100%}
     <div><small>Up for adoption now</small><b id="nAvail">&ndash;</b></div>
   </div>
   <article class="feat" id="caesar" aria-labelledby="caesarT">
-    <div class="fimg" id="caesarPhoto" style="background:radial-gradient(circle at 85% 30%,#7A5232 0,#4A3324 45%,#2E2119 100%)"></div>
     <div class="ftx">
       <span class="status"><i></i>Applications under review</span>
       <p class="k" style="color:#F4C99A">Now finding a home for</p>
       <h2 id="caesarT">Caesar</h2>
       <div class="tags"><span>Persian</span><span>Male</span><span>Vaccinated</span></div>
       <p>We&rsquo;re reviewing every application for Caesar to find him a calm, loving home where he&rsquo;ll get the grooming and attention a Persian needs. We&rsquo;ll post updates here and contact the chosen adopter directly from +234 706 484 7573.</p>
+    </div>
+    <div class="fph">
+      <img id="caesarMain" src="/img/adopt/caesar-2.webp" alt="Caesar, a cream Persian cat, lounging on a cat tree shelf" width="1080" height="1440">
+      <div class="thumbs" role="group" aria-label="Photos of Caesar">
+        <button type="button" aria-pressed="true" data-src="/img/adopt/caesar-2.webp" data-alt="Caesar, a cream Persian cat, lounging on a cat tree shelf" aria-label="Photo 1: on the cat tree"><img src="/img/adopt/caesar-2.webp" alt=""></button>
+        <button type="button" aria-pressed="false" data-src="/img/adopt/caesar-1.webp" data-alt="Caesar sitting on a tiled floor" aria-label="Photo 2: on the floor"><img src="/img/adopt/caesar-1.webp" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="/img/adopt/caesar-3.webp" data-alt="Caesar in a red harness among plants on a balcony" aria-label="Photo 3: on the balcony"><img src="/img/adopt/caesar-3.webp" alt="" loading="lazy"></button>
+      </div>
     </div>
   </article>
 </div>
@@ -280,6 +290,10 @@ img{display:block;max-width:100%}
 {
   const mb = document.getElementById("menuBtn"), mm = document.getElementById("mmenu");
   mb.addEventListener("click", () => { const o = mm.hidden; mm.hidden = !o; mb.setAttribute("aria-expanded", String(o)); mb.setAttribute("aria-label", o ? "Close menu" : "Open menu"); });
+  document.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("click", () => {
+    const m = document.getElementById("caesarMain"); m.src = b.dataset.src; m.alt = b.dataset.alt;
+    document.querySelectorAll(".thumbs button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  }));
   mm.addEventListener("click", e => { if (e.target.closest("a")) { mm.hidden = true; mb.setAttribute("aria-expanded", "false"); } });
 }
 {
@@ -337,8 +351,6 @@ img{display:block;max-width:100%}
     FORM = d.form || ""; ENTRY = d.entry || "";
     const isC = k => /^caesar$/i.test(String(k.name || "").trim());
     const list = (d.kittens || []).filter(k => k.status === "available" && !isC(k));
-    const caesar = (d.kittens || []).find(isC);
-    if (caesar && caesar.photos && caesar.photos[0]) $("caesarPhoto").innerHTML = '<img src="' + photo(caesar.photos[0]) + '" alt="Caesar, a Persian cat">';
     $("nAvail").textContent = list.length;
     fill(grid, list.length ? list.map(card).join("") :
       empty("The next cat is coming soon", 'We introduce a new cat for adoption every week. <a href="https://chat.whatsapp.com/HIwyJU6WwORDLuDbENmLXh" target="_blank" rel="noopener">Join the WhatsApp group</a> to hear first.'));
