@@ -1,6 +1,35 @@
 <!doctype html>
 <html lang="en" data-paths>
 <head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5KGLF98T"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+/* Click tracking: where people tap to buy, book, adopt or chat */
+(function () {
+  var send = function (name, p) { try { gtag('event', name, p || {}); } catch (e) {} };
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest && e.target.closest('a,button');
+    if (!el) return;
+    var href = el.getAttribute('href') || '', text = (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var base = { link_text: text, link_url: href.slice(0, 120), page_path: location.pathname };
+    if (el.id === 'checkout') send('shop_checkout_click', base);
+    if (el.hasAttribute('data-bk-open')) { base.service = el.getAttribute('data-bk-open'); send('consultation_open', base); }
+    if (/wa\.me\/|whatsapp\.com/.test(href)) {
+      base.whatsapp_type = /chat\.whatsapp\.com/.test(href) ? 'community' : /wa\.me\/c\//.test(href) ? 'catalog' : 'chat';
+      send('whatsapp_click', base);
+      if (base.whatsapp_type !== 'community') send('generate_lead', { lead_source: 'whatsapp', link_text: text, page_path: location.pathname });
+    }
+    if (/docs\.google\.com\/forms|forms\.gle/.test(href)) send('adopt_apply', base);
+    if (/\/adopt\/list\/?$/.test(href)) send('list_cat_click', base);
+    if (/instagram\.com|tiktok\.com/.test(href)) { base.network = /tiktok/.test(href) ? 'tiktok' : 'instagram'; send('social_click', base); }
+    if (/femiandifeoma\.com/.test(href)) send('cafe_click', base);
+    if (/^tel:|^mailto:/.test(href)) send('contact_click', base);
+  }, true);
+})();
+</script>
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -4799,7 +4828,7 @@ const BK_SERVICES = [
     try {
       const r = await fetch(`${BK_API}/book`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ service: svcSel.value, start, name: $("bksName").value, email: $("bksEmail").value, phone: $("bksPhone").value, notes: $("bksNotes").value }) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.checkout_url) { go.textContent = "Opening secure payment…"; location.href = j.checkout_url; return; }
+      if (r.ok && j.checkout_url) { try { const s0 = svc(); sessionStorage.setItem("jtcg_bk", JSON.stringify({ id: s0.id, name: plain(s0.name), fee: s0.fee })); gtag("event", "begin_checkout", { currency: "NGN", value: s0.fee, items: [{ item_id: s0.id, item_name: plain(s0.name), price: s0.fee, quantity: 1 }] }); } catch (e3) {} go.textContent = "Opening secure payment…"; location.href = j.checkout_url; return; }
       if (j.error === "slot_taken" || j.error === "slot_not_offered") { err.textContent = "Sorry, someone just took that time. Please pick another."; await load(); }
       else if (j.error === "name_and_email_required") err.textContent = "Please enter your name and a valid email.";
       else err.textContent = "Something went wrong. Please try again, or message Jason on WhatsApp.";
@@ -4832,7 +4861,7 @@ const BK_SERVICES = [
   }).catch(() => {});
   // Back from Bachs
   const q = new URLSearchParams(location.search), done = $("bkgDone");
-  if (q.has("booked")) { done.hidden = false; done.innerHTML = "<b>Thank you, you’re booked! 🎉</b>Your Google Calendar invite with the Meet link is on its way to your email. It can take a minute to arrive."; }
+  if (q.has("booked")) { try { const b = JSON.parse(sessionStorage.getItem("jtcg_bk") || "null"); if (b) { gtag("event", "purchase", { transaction_id: "bk-" + Date.now(), currency: "NGN", value: b.fee, items: [{ item_id: b.id, item_name: b.name, price: b.fee, quantity: 1 }] }); sessionStorage.removeItem("jtcg_bk"); } } catch (e4) {} done.hidden = false; done.innerHTML = "<b>Thank you, you’re booked! 🎉</b>Your Google Calendar invite with the Meet link is on its way to your email. It can take a minute to arrive."; }
   else if (q.has("cancelled")) { done.hidden = false; done.innerHTML = "<b>Payment not completed</b>Your session wasn’t booked. You can pick a time again whenever you’re ready."; }
   if (done && !done.hidden) history.replaceState(history.state, "", location.pathname + location.hash);
 })();

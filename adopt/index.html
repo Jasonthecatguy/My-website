@@ -1,6 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5KGLF98T"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+/* Click tracking: where people tap to buy, book, adopt or chat */
+(function () {
+  var send = function (name, p) { try { gtag('event', name, p || {}); } catch (e) {} };
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest && e.target.closest('a,button');
+    if (!el) return;
+    var href = el.getAttribute('href') || '', text = (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var base = { link_text: text, link_url: href.slice(0, 120), page_path: location.pathname };
+    if (el.id === 'checkout') send('shop_checkout_click', base);
+    if (el.hasAttribute('data-bk-open')) { base.service = el.getAttribute('data-bk-open'); send('consultation_open', base); }
+    if (/wa\.me\/|whatsapp\.com/.test(href)) {
+      base.whatsapp_type = /chat\.whatsapp\.com/.test(href) ? 'community' : /wa\.me\/c\//.test(href) ? 'catalog' : 'chat';
+      send('whatsapp_click', base);
+      if (base.whatsapp_type !== 'community') send('generate_lead', { lead_source: 'whatsapp', link_text: text, page_path: location.pathname });
+    }
+    if (/docs\.google\.com\/forms|forms\.gle/.test(href)) send('adopt_apply', base);
+    if (/\/adopt\/list\/?$/.test(href)) send('list_cat_click', base);
+    if (/instagram\.com|tiktok\.com/.test(href)) { base.network = /tiktok/.test(href) ? 'tiktok' : 'instagram'; send('social_click', base); }
+    if (/femiandifeoma\.com/.test(href)) send('cafe_click', base);
+    if (/^tel:|^mailto:/.test(href)) send('contact_click', base);
+  }, true);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free cat adoption | Jasonthecatguy</title>
