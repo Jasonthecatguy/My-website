@@ -94,6 +94,61 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
 footer{margin-top:56px;background:#2B1A10;color:#E8D6C3;padding:32px 0 40px;font-size:15px}
 footer a{color:#fff;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.how b em{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--orange-d);color:#fff;font-size:13px;margin-right:8px}
+.hint{color:var(--soft);font-size:15px}
+.sub{margin:6px 0 0;font:900 20px Archivo,sans-serif;font-stretch:110%}
+.fld{display:grid;gap:8px}.fl{font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:block;font-weight:600}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--hair);background:var(--paper);cursor:pointer}
+.chip input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.more{border-top:1px solid var(--hair);padding-top:12px;display:grid;gap:14px}
+.more summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
+.more summary::before{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cream);color:var(--orange-d);font-weight:800}
+.more[open] summary::before{content:"\2013"}
+.more summary small{font-weight:400;color:var(--soft)}
+.more[open]>label{margin-top:12px}
+.pick.big{flex-direction:column;gap:4px;width:100%;min-height:150px;border:0;background:transparent;color:var(--ink)}
+.pick.big svg{color:var(--orange-d)}.pick.big span{font-size:17px}.pick.big small{font-weight:400;color:var(--soft);font-size:13px}
+.thumbs:empty{display:none}
+.drop.has .pick.big{min-height:56px;flex-direction:row;gap:10px}.drop.has .pick.big small,.drop.has .pick.big svg{display:none}
+.sum{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;background:var(--paper);border-radius:16px;padding:12px}
+.sum:empty{display:none}
+.sum img{width:72px;height:72px;border-radius:12px;object-fit:cover}
+.sum b{display:block;font-size:17px}.sum span{display:block;color:var(--soft);font-size:14px}
+.prog,.nb{display:none}
+.navbar{display:grid}
+@media (max-width:760px){
+.hero{padding:22px 0 0}
+.hero h1{font-size:30px;margin-top:6px}
+.hero p.lead{font-size:15.5px;margin-top:8px}
+.how{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px -20px 0;padding:0 20px}
+.how::-webkit-scrollbar{display:none}
+.how div{flex:0 0 74%;padding:12px 14px;border-radius:14px}
+.how b{font-size:15px}.how span{font-size:13px}
+form{margin-top:18px;gap:14px;padding-bottom:92px}
+.prog{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0}
+.pbar{flex:1;height:6px;border-radius:9px;background:var(--hair);overflow:hidden}
+.pbar i{display:block;height:100%;width:25%;background:var(--orange-d);border-radius:9px;transition:width .3s}
+.prog span{font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap}
+fieldset{padding:18px;border-radius:20px}
+legend{font-size:20px}
+form.wiz .step{display:none}
+form.wiz .step.on{display:grid;animation:stepin .28s ease}
+@keyframes stepin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:rgb(249 250 244 / .96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--hair)}
+.nb{display:block;min-height:52px;border-radius:999px;font:700 16px Inter,sans-serif;cursor:pointer}
+.nb.back{flex:0 0 auto;padding:0 20px;background:#fff;border:1.5px solid var(--hair);color:var(--ink)}
+.nb.next,.navbar .go{flex:1;border:0;background:var(--orange-d);color:#fff}
+.navbar .go{min-height:52px;font-size:16px}
+.err{margin:0}
+.warn{font-size:14px;padding:14px;margin-top:18px}
+}
+
+.lb{display:block}
 </style>
 </head>
 <body>
@@ -106,74 +161,71 @@ footer a{color:#fff;text-decoration:none}
   <div class="hero">
     <p class="k">Rehoming a cat?</p>
     <h1>List a cat for free adoption</h1>
-    <p class="lead">If you have a cat or kittens that need a new home, list them here for free. We review every listing, and our team vets every adopter before connecting them with you.</p>
+    <p class="lead">Free to list. We review every listing and vet every adopter before connecting them with you.</p>
     <div class="how">
-      <div><b>1. Send the details</b><span>Photos and a few facts about the cat. About 5 minutes.</span></div>
-      <div><b>2. We review it</b><span>We may call you to check details before the listing goes live.</span></div>
-      <div><b>3. We find the home</b><span>Adopters apply to us. We vet them, then connect you with the right person.</span></div>
+      <div><b><em>1</em>Send the details</b><span>Photos and a few facts. About 5 minutes.</span></div>
+      <div><b><em>2</em>We review it</b><span>We may call to check details before it goes live.</span></div>
+      <div><b><em>3</em>We find the home</b><span>We vet adopters, then connect you with the right one.</span></div>
     </div>
   </div>
 
   <form id="f" novalidate>
-    <fieldset>
-      <legend>About the cat</legend>
-      <div class="row">
-        <label>Cat&rsquo;s name <span class="req">*</span><input name="name" required maxlength="40" autocomplete="off"></label>
-        <label>Sex<select name="sex"><option value="">Not sure</option><option>Female</option><option>Male</option></select></label>
-      </div>
-      <div class="row">
-        <label>Age <small>e.g. 3 months, 2 years</small><input name="age" maxlength="40"></label>
-        <label>Breed <small>or &ldquo;Mixed&rdquo;</small><input name="breed" maxlength="60"></label>
-        <label>Colour<input name="colour" maxlength="60"></label>
-      </div>
-      <div class="row">
-        <label>Vaccinated?<select name="vaccinated"><option value="">Not sure</option><option>Yes</option><option>Partly</option><option>No</option></select></label>
-        <label>Spayed or neutered?<select name="neutered"><option value="">Not sure</option><option>Yes</option><option>No</option></select></label>
-      </div>
-      <label>Health notes <small>Any conditions, treatments or special needs</small><textarea name="health" maxlength="500"></textarea></label>
-      <label>Personality <small>What are they like? Good with kids, other pets?</small><textarea name="personality" maxlength="600"></textarea></label>
-      <label>Why are they being rehomed?<textarea name="reason" maxlength="600"></textarea></label>
-      <div>
-        <p style="font-weight:600;font-size:15px">Photos <span class="req">*</span> <small style="font-weight:400;color:var(--soft)">Up to 4 clear photos</small></p>
-        <div class="drop" id="drop" style="margin-top:8px;position:relative">
-          <label class="pick" for="ph">Add photos</label>
-          <input id="ph" type="file" accept="image/*" multiple>
-          <div class="thumbs" id="thumbs"></div>
-        </div>
+    <div class="prog" id="prog" aria-hidden="true"><div class="pbar"><i id="pfill"></i></div><span id="plabel">Step 1 of 4</span></div>
+    <fieldset class="step" data-step="0" data-title="Photos">
+      <legend>Photos of the cat</legend>
+      <p class="hint">Clear, bright photos get cats adopted faster. Add up to 4.</p>
+      <div class="drop" id="drop">
+        <label class="pick big" for="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span>Tap to add photos</span><small>From your camera or gallery</small></label>
+        <input id="ph" type="file" accept="image/*" multiple>
+        <div class="thumbs" id="thumbs"></div>
       </div>
     </fieldset>
-
-    <fieldset>
+    <fieldset class="step" data-step="1" data-title="About the cat">
+      <legend>About the cat</legend>
+      <label><span class="lb">Cat&rsquo;s name <span class="req">*</span></span><input name="name" required maxlength="40" autocomplete="off" placeholder="e.g. Milo"></label>
+      <div class="fld"><span class="fl">Sex</span><div class="chips" role="radiogroup"><label class="chip"><input type="radio" name="sex" value="" checked><span>Not sure</span></label><label class="chip"><input type="radio" name="sex" value="Female"><span>Female</span></label><label class="chip"><input type="radio" name="sex" value="Male"><span>Male</span></label></div></div>
+      <div class="row">
+        <label><span class="lb">Age</span><input name="age" maxlength="40" placeholder="e.g. 3 months"></label>
+        <label><span class="lb">Breed</span><input name="breed" maxlength="60" placeholder="or Mixed"></label>
+      </div>
+      <label><span class="lb">Colour</span><input name="colour" maxlength="60" placeholder="e.g. Grey and white"></label>
+      <div class="fld"><span class="fl">Vaccinated?</span><div class="chips" role="radiogroup"><label class="chip"><input type="radio" name="vaccinated" value="" checked><span>Not sure</span></label><label class="chip"><input type="radio" name="vaccinated" value="Yes"><span>Yes</span></label><label class="chip"><input type="radio" name="vaccinated" value="Partly"><span>Partly</span></label><label class="chip"><input type="radio" name="vaccinated" value="No"><span>No</span></label></div></div>
+      <div class="fld"><span class="fl">Spayed or neutered?</span><div class="chips" role="radiogroup"><label class="chip"><input type="radio" name="neutered" value="" checked><span>Not sure</span></label><label class="chip"><input type="radio" name="neutered" value="Yes"><span>Yes</span></label><label class="chip"><input type="radio" name="neutered" value="No"><span>No</span></label></div></div>
+      <details class="more"><summary>Add more details <small>optional</small></summary>
+        <label><span class="lb">Personality</span> <small>Good with kids, other pets?</small><textarea name="personality" maxlength="600"></textarea></label>
+        <label><span class="lb">Health notes</span> <small>Conditions, treatments or special needs</small><textarea name="health" maxlength="500"></textarea></label>
+        <label><span class="lb">Why are they being rehomed?</span><textarea name="reason" maxlength="600"></textarea></label>
+      </details>
+    </fieldset>
+    <fieldset class="step" data-step="2" data-title="Where and you">
       <legend>Where they are</legend>
       <div class="row">
-        <label>City or state <span class="req">*</span><input name="city" required maxlength="40" placeholder="Lagos"></label>
-        <label>Area <small>e.g. Surulere, Lekki</small><input name="area" maxlength="60"></label>
+        <label><span class="lb">City or state <span class="req">*</span></span><input name="city" required maxlength="40" placeholder="Lagos"></label>
+        <label><span class="lb">Area</span><input name="area" maxlength="60" placeholder="e.g. Surulere"></label>
       </div>
+      <h3 class="sub">Your details</h3>
+      <p class="hint">Only our team sees these. Never shown on the website.</p>
+      <label><span class="lb">Your name <span class="req">*</span></span><input name="listerName" required maxlength="80" autocomplete="name"></label>
+      <label><span class="lb">WhatsApp number <span class="req">*</span></span><input name="listerPhone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000"></label>
+      <label><span class="lb">Email</span> <small>optional</small><input name="listerEmail" type="email" maxlength="120" autocomplete="email"></label>
     </fieldset>
-
-    <fieldset>
-      <legend>Your details</legend>
-      <p style="color:var(--soft);font-size:15px">Only our team sees these. They are never shown on the website.</p>
-      <div class="row">
-        <label>Your name <span class="req">*</span><input name="listerName" required maxlength="80" autocomplete="name"></label>
-        <label>WhatsApp number <span class="req">*</span><input name="listerPhone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000"></label>
-      </div>
-      <label>Email <small>optional</small><input name="listerEmail" type="email" maxlength="120" autocomplete="email"></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Adoption terms</legend>
+    <fieldset class="step" data-step="3" data-title="Confirm">
+      <legend>Check and send</legend>
+      <div class="sum" id="sum"></div>
       <ul class="terms">
-        <li>Adoption is free. You won&rsquo;t charge the adopter any fee or deposit. If delivery outside Lagos is needed, we agree it with the adopter.</li>
-        <li>The cat is yours to rehome, and the details you&rsquo;ve given are true.</li>
-        <li>Our team will review your listing and vet adopters before connecting you.</li>
-        <li>You&rsquo;ll tell us if the cat is rehomed elsewhere so we can take the listing down.</li>
+        <li>Adoption is free. You won&rsquo;t charge the adopter any fee or deposit.</li>
+        <li>The cat is yours to rehome, and the details are true.</li>
+        <li>We review your listing and vet adopters before connecting you.</li>
+        <li>You&rsquo;ll tell us if the cat is rehomed elsewhere.</li>
       </ul>
       <label class="agree"><input type="checkbox" name="agree" required> I agree to these terms</label>
     </fieldset>
-
     <p class="err" id="err" role="alert" hidden></p>
-    <button class="go" id="go" type="submit">Send listing for review</button>
+    <div class="navbar" id="navbar">
+      <button class="nb back" id="prev" type="button">Back</button>
+      <button class="nb next" id="next" type="button">Next</button>
+      <button class="go" id="go" type="submit">Send listing for review</button>
+    </div>
   </form>
 
   <div class="done" id="done" hidden>
@@ -211,13 +263,46 @@ footer a{color:#fff;text-decoration:none}
   });
   const draw = () => {
     thumbs.innerHTML = photos.map((p, i) => '<figure><img src="' + p + '" alt="Photo ' + (i + 1) + '"><button type="button" data-i="' + i + '" aria-label="Remove photo ' + (i + 1) + '">&times;</button></figure>').join("");
+    document.getElementById("drop").classList.toggle("has", photos.length > 0);
+    const lbl = document.querySelector(".pick.big span"); if (lbl) lbl.textContent = photos.length ? (photos.length < 4 ? "Add another photo" : "4 photos added") : "Tap to add photos";
   };
+  // ---- step-by-step on phones ----
+  const steps = [...f.querySelectorAll(".step")], prev = document.getElementById("prev"), next = document.getElementById("next");
+  const mq = matchMedia("(max-width:760px)"); let cur = 0;
+  const esc = t => String(t || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const checkStep = i => {
+    const d = Object.fromEntries(new FormData(f));
+    if (i === 0 && !photos.length) return "Please add at least one photo of the cat.";
+    if (i === 1 && (!d.name || d.name.trim().length < 2)) return "Please enter the cat's name.";
+    if (i === 2 && !d.city.trim()) return "Please tell us where the cat is.";
+    if (i === 2 && (!d.listerName.trim() || d.listerPhone.replace(/\D/g, "").length < 10)) return "Please enter your name and a valid WhatsApp number.";
+    return "";
+  };
+  const summary = () => {
+    const d = Object.fromEntries(new FormData(f));
+    const bits = [d.sex, d.age, d.breed || d.colour].filter(Boolean).join(" · ");
+    document.getElementById("sum").innerHTML = photos.length ? '<img src="' + photos[0] + '" alt=""><div><b>' + esc(d.name) + '</b><span>' + esc(bits || "Details added") + '</span><span>' + esc([d.area, d.city].filter(Boolean).join(", ")) + '</span></div>' : "";
+  };
+  const show = i => {
+    cur = i; const wiz = mq.matches; f.classList.toggle("wiz", wiz);
+    steps.forEach((s, k) => s.classList.toggle("on", k === i));
+    document.getElementById("pfill").style.width = ((i + 1) / steps.length * 100) + "%";
+    document.getElementById("plabel").textContent = "Step " + (i + 1) + " of " + steps.length + " · " + steps[i].dataset.title;
+    prev.style.display = wiz && i > 0 ? "" : "none";
+    next.style.display = wiz && i < steps.length - 1 ? "" : "none";
+    go.style.display = !wiz || i === steps.length - 1 ? "" : "none";
+    if (i === steps.length - 1) summary();
+  };
+  next.addEventListener("click", () => { const m = checkStep(cur); if (m) return fail(m); err.hidden = true; show(cur + 1); window.scrollTo({ top: f.offsetTop - 8, behavior: "smooth" }); });
+  prev.addEventListener("click", () => { err.hidden = true; show(cur - 1); window.scrollTo({ top: f.offsetTop - 8, behavior: "smooth" }); });
+  mq.addEventListener ? mq.addEventListener("change", () => show(cur)) : mq.addListener(() => show(cur));
+  show(0);
   ph.addEventListener("change", async () => {
     for (const file of [...ph.files]) {
       if (photos.length >= 4) break;
       try { photos.push(await shrink(file)); } catch (e) { fail("One photo couldn't be read. Try a JPG or PNG."); }
     }
-    ph.value = ""; draw();
+    ph.value = ""; draw(); if (photos.length) err.hidden = true;
   });
   thumbs.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; photos.splice(+b.dataset.i, 1); draw(); });
   f.addEventListener("submit", async e => {

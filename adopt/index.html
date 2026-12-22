@@ -33,7 +33,7 @@ gtag('js', new Date());
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free cat adoption | Jasonthecatguy</title>
-<meta name="description" content="Adopt a cat for free in Nigeria. Meet Caesar, our Persian looking for a home, see the cats available now, and how adoption works. Lagos pickup at the Femi &amp; Ifeoma Cat Café, Surulere.">
+<meta name="description" content="Adopt a cat for free in Nigeria. See the cats available now, and how adoption works. Lagos pickup at the Femi &amp; Ifeoma Cat Café, Surulere.">
 <link rel="canonical" href="https://jasonthecatguy.com/adopt/">
 <meta property="og:site_name" content="Jasonthecatguy">
 <meta property="og:title" content="Free cat adoption | Jasonthecatguy">
@@ -67,6 +67,39 @@ img{display:block;max-width:100%}
 .shead h2{font-size:clamp(28px,3.6vw,40px)}
 .shead p{margin-top:8px;color:var(--soft);max-width:560px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- frosted photo cards ---- */
+.cat.fc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:0;aspect-ratio:4/5.4;border-radius:28px;overflow:hidden;background:var(--stone);color:#fff;isolation:isolate;box-shadow:0 14px 30px rgb(42 36 32 / .12)}
+.fc .fimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;z-index:-2}
+.fc .fnone{position:absolute;inset:0;display:grid;place-items:center;color:#B7A38E;z-index:-2}.fc .fnone svg{width:34%;opacity:.6}
+.fc .frost{position:absolute;left:0;right:0;bottom:0;height:58%;z-index:-1;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);background:linear-gradient(180deg,rgb(0 0 0 / 0) 0%,rgb(0 0 0 / .12) 55%,rgb(0 0 0 / .28) 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 42%);mask-image:linear-gradient(180deg,transparent 0%,#000 42%)}
+.fc .fin{padding:16px 16px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.fc .fmeta{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:rgb(255 255 255 / .9);text-shadow:0 1px 6px rgb(0 0 0 / .35)}
+.fc h3{font-size:22px;font-weight:800;color:#fff;line-height:1.1;text-shadow:0 2px 10px rgb(0 0 0 / .3)}
+.fc .desc{font-size:13px;color:rgb(255 255 255 / .88);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px rgb(0 0 0 / .35)}
+.fc .fbtn{margin-top:8px;width:100%;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:#fff;color:#1E1A16;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 16px rgb(0 0 0 / .15)}
+.fc .fbtn:hover{background:#1E1A16;color:#fff}
+.fover,.fask{display:none}
+.fask{margin-top:8px;justify-self:start;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:#fff;color:#1E1A16;font-weight:700;text-decoration:none}
+.fask{display:inline-flex}
+@media (max-width:760px){
+.rail{gap:12px;margin-left:-18px;margin-right:-18px;padding:0 18px 6px;scroll-padding:0 18px;overscroll-behavior-x:contain}
+.cat.fc{flex:0 0 78%;border-radius:26px}
+.cat.fc .desc{display:-webkit-box}
+.fc h3{font-size:24px}
+.rail-h .arw{display:none}
+/* Caesar: photo card with name on it, then a soft panel */
+.feat{background:transparent;color:var(--ink);gap:10px;overflow:visible}
+.fph{border-radius:28px;overflow:hidden;aspect-ratio:4/4.6!important}
+.fover{display:block;position:absolute;left:0;right:0;bottom:0;z-index:2;padding:60px 18px 70px;background:linear-gradient(180deg,rgb(0 0 0 / 0),rgb(0 0 0 / .55))}
+.fover .fchip{display:inline-block;background:rgb(255 255 255 / .22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+.fover b{display:block;margin-top:6px;font-size:34px;line-height:1;color:#fff;font-weight:800}
+.fph .thumbs{z-index:3}
+.ftx{background:var(--stone);border-radius:24px;padding:18px}
+.ftx h2,.ftx .tags,.ftx .k{display:none!important}
+.ftx p{color:var(--ink)}.ftx p a{color:var(--brown-d)!important}
+.fask{background:#1E1A16;color:#fff;width:100%}
+}
 </style>
 </head>
 <body>
@@ -133,7 +166,7 @@ img{display:block;max-width:100%}
       <h1>Every cat deserves a loving home.</h1>
       <div>
         <p>Each week we give cats up for free adoption to people who are ready for them. We review every application ourselves. Adoption is free.</p>
-        <div class="hbtn"><a class="pill wh" href="#cats">Meet the cats</a><a class="pill br" href="#how">How adoption works</a></div>
+        <div class="hbtn"><a class="pill wh" href="#cats">Adopt a cat</a><a class="pill br" href="/adopt/list/">List a cat for adoption</a></div>
       </div>
     </div>
   </div>
@@ -167,23 +200,7 @@ img{display:block;max-width:100%}
     <div><small>Cats rehomed</small><b>500+</b></div>
     <div><small>Up for adoption now</small><b id="nAvail">&ndash;</b></div>
   </div>
-  <article class="feat" id="caesar" aria-labelledby="caesarT">
-    <div class="ftx">
-      <span class="status"><i></i>Applications under review</span>
-      <p class="k" style="color:#F4C99A">Now finding a home for</p>
-      <h2 id="caesarT">Caesar</h2>
-      <div class="tags"><span>Persian</span><span>Male</span><span>Vaccinated</span></div>
-      <p>We&rsquo;re reviewing every application for Caesar to find him a calm, loving home where he&rsquo;ll get the grooming and attention a Persian needs. We&rsquo;ll post updates here and in our <a href="https://chat.whatsapp.com/HIwyJU6WwORDLuDbENmLXh" target="_blank" rel="noopener" style="color:#fff">WhatsApp community</a>.</p>
-    </div>
-    <div class="fph">
-      <img id="caesarMain" src="/img/adopt/caesar-2.webp" alt="Caesar, a cream Persian cat, lounging on a cat tree shelf" width="1080" height="1440">
-      <div class="thumbs" role="group" aria-label="Photos of Caesar">
-        <button type="button" aria-pressed="true" data-src="/img/adopt/caesar-2.webp" data-alt="Caesar, a cream Persian cat, lounging on a cat tree shelf" aria-label="Photo 1: on the cat tree"><img src="/img/adopt/caesar-2.webp" alt=""></button>
-        <button type="button" aria-pressed="false" data-src="/img/adopt/caesar-1.webp" data-alt="Caesar sitting on a tiled floor" aria-label="Photo 2: on the floor"><img src="/img/adopt/caesar-1.webp" alt="" loading="lazy"></button>
-        <button type="button" aria-pressed="false" data-src="/img/adopt/caesar-3.webp" data-alt="Caesar in a red harness among plants on a balcony" aria-label="Photo 3: on the balcony"><img src="/img/adopt/caesar-3.webp" alt="" loading="lazy"></button>
-      </div>
-    </div>
-  </article>
+  
 </div>
 
 <!-- CAT CAROUSELS -->
@@ -249,38 +266,36 @@ img{display:block;max-width:100%}
   </ol>
 </section>
 
-<!-- HELP + RESOURCES -->
-<style>
-.help{background:#fff;border-radius:32px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,4vw,48px)}
-.help h2{font-size:clamp(26px,3vw,34px)}
-.help p{margin-top:10px;color:var(--soft)}
-.soon{display:inline-block;background:#F6E7D6;color:var(--brown-d);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:12px}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.opts a{display:flex;align-items:center;min-height:64px;padding:12px 16px;border:1.5px solid var(--line);border-radius:18px;text-decoration:none;font-weight:700;font-size:14.5px;line-height:1.3}
-.opts a:hover{border-color:var(--brown);color:var(--brown-d)}
-.opts a.on{border-color:var(--brown);background:#FBF3EA}
-@media (max-width:480px){.opts{grid-template-columns:1fr}}
-</style>
-<section class="wrap sec" aria-labelledby="helpT">
-  <div class="help">
+<!-- REHOME -->
+<section class="wrap sec" id="rehome" aria-labelledby="rehomeT">
+  <div class="rh">
     <div>
-      <span class="soon">Coming soon</span>
-      <h2 id="helpT">Help us do more for cats</h2>
-      <p>We&rsquo;re working on a subsidised spay and neuter programme for cats in Nigeria, to help prevent unwanted litters. Rehoming a cat yourself? List them here for free and we&rsquo;ll help find the right adopter.</p>
-      <div class="hbtn" style="margin-top:18px"><a class="pill br" href="/adopt/list/">List a cat for free</a><a class="pill ol" href="https://chat.whatsapp.com/HIwyJU6WwORDLuDbENmLXh" target="_blank" rel="noopener">Join the WhatsApp group</a></div>
+      <p class="k">Rehoming a cat?</p>
+      <h2 id="rehomeT">List them for free</h2>
+      <p>Tell us about the cat in a few minutes. We review every listing and vet every adopter before connecting you.</p>
     </div>
-    <div>
-      <p class="k" style="margin:0 0 12px">New to cats? Start here</p>
-      <div class="opts">
-        <a href="/learn/first-week-with-a-new-cat/">Your first week with a new cat</a>
-        <a href="/learn/cats-need-vaccines/">Yes, cats need vaccines too</a>
-        <a href="/learn/cows-milk-and-cats/">Why cow&rsquo;s milk isn&rsquo;t good for cats</a>
-        <a class="on" href="/new-to-cats/">The full new cat parent guide</a>
-      </div>
-    </div>
+    <a class="pill br" href="/adopt/list/">List a cat for adoption</a>
   </div>
 </section>
-
+<!-- NEW TO CATS -->
+<section class="wrap sec" id="guides" aria-labelledby="guidesT">
+  <div class="shead"><div><p class="k">New to cats?</p><h2 id="guidesT">Start here</h2></div></div>
+  <div class="gl">
+    <a href="/learn/first-week-with-a-new-cat/"><span>Your first week with a new cat</span><i>&rsaquo;</i></a>
+    <a href="/learn/cats-need-vaccines/"><span>Yes, cats need vaccines too</span><i>&rsaquo;</i></a>
+    <a href="/learn/cows-milk-and-cats/"><span>Why cow&rsquo;s milk isn&rsquo;t good for cats</span><i>&rsaquo;</i></a>
+    <a class="on" href="/new-to-cats/"><span>The full new cat parent guide</span><i>&rsaquo;</i></a>
+  </div>
+</section>
+<!-- COMING SOON -->
+<section class="wrap sec" aria-labelledby="soonT">
+  <div class="soonc">
+    <span class="soon">Coming soon</span>
+    <h2 id="soonT">Subsidised spay and neuter</h2>
+    <p>We&rsquo;re working on a low-cost spay and neuter programme for cats in Nigeria, to help prevent unwanted litters. Join our WhatsApp community to hear when it opens.</p>
+    <a class="pill ol" href="https://chat.whatsapp.com/HIwyJU6WwORDLuDbENmLXh" target="_blank" rel="noopener">Join the WhatsApp group</a>
+  </div>
+</section>
 <!-- CONTACT -->
 <style>
 .contact{background:var(--stone);border-radius:32px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
@@ -316,6 +331,72 @@ img{display:block;max-width:100%}
 .foot b{color:#fff;font-size:16px}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 .foot a{color:#fff;text-decoration:none;font-weight:600}
+
+.cat.fc h3{font-size:24px!important;font-weight:800}
+.cat.fc .desc{color:rgb(255 255 255 / .92)!important;display:-webkit-box!important}
+.cat.fc .fmeta{font-size:12.5px}
+@media (max-width:760px){
+.rail-h .arw{display:none!important}
+.feat .ftx p{color:var(--ink)!important}
+.feat .ftx{gap:10px}
+.fph .thumbs{top:12px!important;right:12px!important;bottom:auto!important;left:auto!important}
+.fph .thumbs button{width:46px!important;height:46px!important}
+.cat.fc h3{font-size:26px!important}
+}
+
+@media (max-width:760px){.feat{background:transparent!important}.feat .fph{background:transparent}}
+
+html{overflow-x:hidden}
+html,body{max-width:100%}
+
+.duo{grid-template-columns:1fr!important}
+.duo .stat{grid-template-columns:1fr 1fr;padding:22px}
+
+.rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:var(--dark);color:#fff;border-radius:28px;padding:clamp(22px,3.5vw,36px)}
+.rh .k{color:#F4C99A!important}.rh h2{color:#fff;margin-top:4px}.rh p:not(.k){color:#EDE2D6;margin-top:8px;max-width:52ch}
+.rh .pill{background:#fff!important;color:var(--ink)!important}
+.gl{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
+.gl a{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;font-weight:700;color:var(--ink);min-height:64px}
+.gl a i{font-style:normal;font-size:22px;color:var(--brown)}
+.gl a.on{background:var(--brown);border-color:var(--brown);color:#fff}.gl a.on i{color:#fff}
+.soonc{background:var(--stone);border-radius:28px;padding:clamp(22px,3.5vw,36px);display:grid;gap:10px;justify-items:start}
+.soonc p{color:var(--soft);max-width:60ch}
+@media (max-width:760px){.rh{border-radius:24px;padding:22px}.rh .pill{width:100%}.soonc{border-radius:24px;padding:22px}.soonc .pill{width:100%}.gl a{min-height:58px;padding:14px 16px}}
+
+.soonc .soon{display:inline-block;background:#F1E4D6;color:var(--brown-d);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+
+
+/* mobile hero: original photo layout, text on a white frosted panel */
+@media (max-width:760px){
+.hcard::after{background:linear-gradient(180deg,rgb(20 14 10 / 0) 0%,rgb(20 14 10 / 0) 50%,rgb(20 14 10 / .15) 100%)!important}
+.hcard>img{object-position:50% 70%!important}
+.hin{margin:12px;padding:20px!important;gap:12px!important;border-radius:22px;background:rgb(255 255 255 / .58);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 10px 30px rgb(0 0 0 / .15)}
+.hin h1{color:#1E1A16!important;font-size:32px!important;text-shadow:none}
+.hin p{color:#3A302A!important;font-size:15px!important;max-width:none!important}
+.hin .hbtn{display:grid!important;grid-template-columns:1fr;gap:10px}
+.hin .hbtn .pill{width:100%;min-height:50px}
+.hin .pill.wh{background:#1E1A16!important;color:#fff!important}
+}
+
+@media (max-width:760px){
+.hcard{justify-content:flex-start!important;min-height:640px!important}
+.hcard>img{object-position:50% 100%!important}
+.hin{margin:12px 12px auto;padding:18px!important;gap:10px!important}
+.hin h1{font-size:30px!important}
+.hin p{font-size:14.5px!important}
+.hin .hbtn{grid-template-columns:1fr 1fr!important;gap:8px!important}
+.hin .hbtn .pill{min-height:46px;font-size:13.5px;padding:0 10px;white-space:normal;line-height:1.15;text-align:center}
+}
+
+@media (max-width:760px){.hcard{min-height:720px!important}.hcard>img{object-position:50% 82%!important}}
+
+@media (max-width:760px){.hcard>img{object-position:50% 68%!important}}
+
+@media (max-width:760px){.hcard{min-height:560px!important}.hin{padding:16px!important;gap:8px!important}.hin h1{font-size:28px!important}.hin p{font-size:14px!important;line-height:1.45}}
+
+@media (max-width:760px){.hcard>img{object-position:50% 45%!important}}
+
+@media (max-width:760px){.hcard>img{transform:scale(1.28);transform-origin:50% 8%}}
 </style>
 <footer class="wrap"><div class="foot">
   <span><b>Jasonthecatguy</b> &middot; Changing how Nigeria sees cats.</span>
@@ -355,10 +436,10 @@ img{display:block;max-width:100%}
     ? FORM + (FORM.includes("?") ? "&" : "?") + "usp=pp_url" + (ENTRY ? "&entry." + ENTRY + "=" + encodeURIComponent(name) : "")
     : "https://wa.me/2347064847573?text=" + encodeURIComponent("Hi Jason! I'd like to adopt " + name + ".");
   const tile = (name, p, meta, desc, link) =>
-    '<article class="cat"><div class="ph">' + (p ? '<img src="' + photo(p) + '" alt="' + esc(name) + '" loading="lazy">' : paw) + '</div>' +
-    '<div class="row"><h3>' + esc(name) + '</h3><a class="go" href="' + esc(link) + '" target="_blank" rel="noopener" aria-label="Apply to adopt ' + esc(name) + '">&rsaquo;</a></div>' +
-    '<p class="meta">' + meta + '</p>' + (desc ? '<p class="desc">' + esc(desc) + '</p>' : '') +
-    '<a class="pill br" href="' + esc(link) + '" target="_blank" rel="noopener">Apply to adopt</a></article>';
+    '<article class="cat fc">' + (p ? '<img class="fimg" src="' + photo(p) + '" alt="' + esc(name) + '" loading="lazy">' : '<div class="fnone">' + paw + '</div>') +
+    '<div class="frost" aria-hidden="true"></div><div class="fin">' + (meta ? '<span class="fmeta">' + meta + '</span>' : '') +
+    '<h3>' + esc(name) + '</h3>' + (desc ? '<p class="desc">' + esc(desc) + '</p>' : '') +
+    '<a class="fbtn" href="' + esc(link) + '" target="_blank" rel="noopener">Apply to adopt</a></div></article>';
   const card = k => tile(k.name, (k.photos || [])[0], [age(k.born), k.sex, k.breed || "Mixed"].filter(Boolean).map(esc).join(" · "), k.colour ? "Colour: " + k.colour : "", apply(k.name));
   const ccard = l => {
     const name = String(l.name || "");
