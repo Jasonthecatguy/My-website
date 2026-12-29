@@ -12,3 +12,6 @@ A single-page static site (`index.html` + `img/`). No build step.
 
 ## Hosting
 Served with GitHub Pages from the `main` branch root.
+
+## Individual cat pages
+After adding or removing cats in `BREED_CATS` (index.html), run `python3 tools/build_cat_pages.py`. It creates a real page for each cat (e.g. /cats/british-shorthair/bsh-01/) and updates sitemap.xml, so Google never sees "Not found (404)".
