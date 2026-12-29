@@ -2572,6 +2572,35 @@ a.eb-card:focus-visible{outline:3px solid #0066CC;outline-offset:3px}
 .eb-go{margin-top:6px;color:#0066CC;text-decoration:none;font-size:16px}
 @media (max-width:760px){.eb-grid{grid-template-columns:1fr;gap:14px}.eb-card{padding:18px;gap:16px;align-items:flex-start}.eb-cover{width:104px;padding:12px 10px 12px 14px}.eb-cover small{font-size:6.5px;letter-spacing:.04em}.eb-cover b{font-size:15px}.eb-tx>b{font-size:19px}.eb-tx>span:not(.eb-tag):not(.eb-go){font-size:14.5px}}
 
+/* Learn: video lessons */
+.vl{margin-top:clamp(70px,9vw,110px);padding-top:clamp(40px,5vw,60px);border-top:1px solid #E8E8ED;scroll-margin-top:60px}
+.vl h2{margin-top:6px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Arial,sans-serif;font-size:clamp(32px,4.4vw,52px);font-weight:700;line-height:1.05;letter-spacing:-0.04em}
+.vl h2 span{color:#D9730D}
+.vl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px;margin-top:20px}
+.vl-card{display:block;color:inherit;text-decoration:none;border-radius:20px}
+.vl-pic{position:relative;display:block;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#F5F5F7}
+.vl-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vl-play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgb(255 255 255 / .94);display:grid;place-items:center;box-shadow:0 6px 16px rgb(0 0 0 / .22)}
+.vl-play svg{width:18px;height:18px;margin-left:3px;fill:#1D1D1F}
+.vl-card .bl-cat{display:block;margin-top:12px;font-size:12px}
+.vl-card h3{margin-top:5px;font-size:17px;font-weight:700;line-height:1.22;letter-spacing:-0.02em}
+.vl-card:focus-visible,.vl-more:focus-visible,.vl-x:focus-visible{outline:3px solid #0066CC;outline-offset:3px}
+@media (hover:hover){.vl-card:hover .vl-pic img{transform:scale(1.04)}}
+.vl-more{display:block;margin:30px auto 0;padding:14px 26px;border:0;border-radius:999px;background:#1D1D1F;color:#fff;font:600 16px/1 inherit;font-family:inherit;cursor:pointer}
+.vl-more[hidden]{display:none}
+.vl-note{margin-top:26px;font-size:14px;line-height:1.5;color:#6E6E73}
+.vl-note a{color:#0066CC;text-decoration:none}
+.vl-dlg{border:0;padding:0;background:transparent;width:min(94vw,390px);max-width:none;max-height:none;margin:auto}
+.vl-dlg::backdrop{background:rgb(0 0 0 / .78)}
+.vl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:#fff;font-size:16px;font-weight:600;line-height:1.25}
+.vl-x{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1D1D1F;font-size:18px;cursor:pointer}
+.vl-frame{height:min(74vh,690px);border-radius:18px;overflow:hidden;background:#000}
+.vl-frame iframe{width:100%;height:100%;border:0;display:block}
+.vl-tt{display:block;padding:14px 0 4px;text-align:center;color:#fff;font-size:15px}
+@media (max-width:860px){.vl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.vl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.vl-card h3{font-size:15.5px}.vl-play{width:40px;height:40px;right:9px;bottom:9px}}
+@media (prefers-reduced-motion:reduce){.vl-pic img{transition:none}}
+
 /* ===================== COMMUNITY PAGE ===================== */
 .cm-view{background:#fff;color:#1D1D1F;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-0.015em;padding:clamp(100px,10vw,130px) 20px clamp(40px,6vw,70px)}
 .cm-view h1,.cm-view h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Arial,sans-serif;font-weight:700;letter-spacing:-0.045em;line-height:1.04}
@@ -4185,10 +4214,26 @@ footer.cf{position:relative;z-index:2}
       <p class="bl-k">Learn</p>
       <h1 id="blT">Stories, guides and <span>myth-busting.</span></h1>
       <p class="bl-sub">Honest writing about cats in Nigeria, from someone who used to be scared of them.</p>
-      <nav class="bl-jump" aria-label="Learn sections"><a href="#blGrid" data-bljump>Articles</a><a href="#ebooks" data-bljump>E-books &amp; guides</a></nav>
+      <nav class="bl-jump" aria-label="Learn sections"><a href="#blGrid" data-bljump>Articles</a><a href="#videos" data-bljump>Videos</a><a href="#ebooks" data-bljump>E-books &amp; guides</a></nav>
       <div class="bl-chips" id="blChips" role="group" aria-label="Filter articles"></div>
       <div id="blFeat"></div>
       <div class="bl-grid" id="blGrid"></div>
+
+      <!-- VIDEO LESSONS -->
+      <section class="vl" id="videos" aria-labelledby="vlT">
+        <p class="bl-k">Videos</p>
+        <h2 id="vlT">Learn it <span>by watching.</span></h2>
+        <p class="bl-sub">Short, practical lessons from my TikTok. Pick a topic and press play.</p>
+        <div class="bl-chips" id="vlChips" role="group" aria-label="Filter videos"></div>
+        <div class="vl-grid" id="vlGrid"></div>
+        <button type="button" class="vl-more" id="vlMore" hidden></button>
+        <p class="vl-note">These videos are general guidance. If your cat is unwell, please see a vet. For one-on-one help, <a href="/consultation/">book a consultation</a>.</p>
+      </section>
+      <dialog class="vl-dlg" id="vlDlg" aria-labelledby="vlDlgT">
+        <div class="vl-bar"><span id="vlDlgT"></span><button type="button" class="vl-x" id="vlX" aria-label="Close video">&#10005;</button></div>
+        <div class="vl-frame" id="vlFrame"></div>
+        <a class="vl-tt" id="vlTT" target="_blank" rel="noopener">Not playing? Watch on TikTok</a>
+      </dialog>
 
       <!-- E-BOOKS & GUIDES -->
       <section class="eb" id="ebooks" aria-labelledby="ebT">
@@ -5863,6 +5908,62 @@ const ARTICLES = [
       <div class="bl-more"><h2>Keep reading</h2><div class="bl-grid">${more.map(x => card(x)).join("")}</div></div>`;
     document.title = a.title.replace(/&rsquo;/g, "’") + " | Jasonthecatguy";
   };
+})();
+
+
+// ===== Learn: video lessons (TikTok). To add one: put its video number, topic and title here, and a 300x400 cover in img/videos/<number>.webp =====
+const VIDEOS = [
+  {"id": "7415660515214560518", "cat": "New cat parents", "title": "Know this before you get a cat"},
+  {"id": "7410921055851728133", "cat": "New cat parents", "title": "Kittens for beginners"},
+  {"id": "7378808618331671813", "cat": "New cat parents", "title": "5 essentials for first-time cat parents"},
+  {"id": "7428969753860918533", "cat": "Food & litter", "title": "How to potty train your cat"},
+  {"id": "7416349620202130694", "cat": "Food & litter", "title": "How to fix a smelly litter box"},
+  {"id": "7649046984782892296", "cat": "Behaviour & myths", "title": "Why cats are active at night"},
+  {"id": "7411220166320655622", "cat": "Kittens", "title": "How to feed a 5-week-old kitten"},
+  {"id": "7623040529407773970", "cat": "Grooming & health", "title": "Fleas: what they are and how to stop them"},
+  {"id": "7646832731791412498", "cat": "Behaviour & myths", "title": "Why your cat keeps leaving the house"},
+  {"id": "7503802011553418501", "cat": "Food & litter", "title": "Homemade cat food with chicken parts"},
+  {"id": "7568442540999953682", "cat": "Kittens", "title": "How to stop kitten aggression early"},
+  {"id": "7643557883346554119", "cat": "Grooming & health", "title": "Worms: the signs and why deworming matters"},
+  {"id": "7518445088331140370", "cat": "Food & litter", "title": "The proper way to feed dry food"},
+  {"id": "7460807542315306245", "cat": "Kittens", "title": "Help your kitten wean faster"},
+  {"id": "7526680863145331974", "cat": "Kittens", "title": "When to introduce litter to a kitten"},
+  {"id": "7494656019902041349", "cat": "Grooming & health", "title": "Cat hairballs, explained"},
+  {"id": "7404045470999301381", "cat": "Grooming & health", "title": "What matted fur does to a cat"},
+  {"id": "7475695460963945733", "cat": "Grooming & health", "title": "How to deal with cat fur at home"},
+  {"id": "7703599794987568402", "cat": "Grooming & health", "title": "Keeping your cat cool in hot weather"},
+  {"id": "7490501210705759543", "cat": "Grooming & health", "title": "How to know your female cat is in heat"},
+  {"id": "7406425632671862022", "cat": "Grooming & health", "title": "After mating: what happens next"},
+  {"id": "7662316139384556808", "cat": "Behaviour & myths", "title": "Why male cats fight"},
+  {"id": "7459422289801514245", "cat": "Behaviour & myths", "title": "Are you raising an aggressive cat?"},
+  {"id": "7365131001795710216", "cat": "Behaviour & myths", "title": "Catnip, explained"},
+  {"id": "7499143654896962871", "cat": "Behaviour & myths", "title": "Tabby is not a cat breed"},
+  {"id": "7492399669000129798", "cat": "Behaviour & myths", "title": "Not every black cat is a Bombay"}
+];
+(() => {
+  const grid = document.getElementById("vlGrid"), chips = document.getElementById("vlChips"), more = document.getElementById("vlMore"), dlg = document.getElementById("vlDlg"); if (!grid) return;
+  const frame = document.getElementById("vlFrame"), FIRST = 8, topics = ["All", "New cat parents", "Kittens", "Food & litter", "Grooming & health", "Behaviour & myths"];
+  const esc = s => s.replace(/&/g, "&amp;"), url = v => `https://www.tiktok.com/@jasonthecatguy/video/${v.id}`;
+  let topic = "All", open = false;
+  const draw = () => {
+    chips.innerHTML = topics.map(t => `<button type="button" aria-pressed="${t === topic}">${esc(t)}</button>`).join("");
+    chips.querySelectorAll("button").forEach((b, i) => b.onclick = () => { topic = topics[i]; draw(); chips.children[i].focus({preventScroll: true}); });
+    const all = VIDEOS.filter(v => topic === "All" || v.cat === topic), cut = topic === "All" && !open;
+    grid.innerHTML = (cut ? all.slice(0, FIRST) : all).map(v => `<a class="vl-card" href="${url(v)}" target="_blank" rel="noopener" data-v="${v.id}"><span class="vl-pic"><img src="img/videos/${v.id}.webp" alt="" width="300" height="400" loading="lazy" decoding="async"><span class="vl-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span></span><span class="bl-cat">${esc(v.cat)}</span><h3>${v.title}</h3></a>`).join("");
+    more.hidden = !cut; more.textContent = `Show all ${all.length} videos`;
+  };
+  more.onclick = () => { open = true; draw(); const n = grid.children[FIRST]; if (n) n.focus({preventScroll: true}); };
+  grid.addEventListener("click", e => {
+    const a = e.target.closest("[data-v]"); if (!a || !dlg.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); const v = VIDEOS.find(x => x.id === a.dataset.v);
+    document.getElementById("vlDlgT").textContent = v.title; document.getElementById("vlTT").href = url(v);
+    frame.innerHTML = `<iframe src="https://www.tiktok.com/player/v1/${v.id}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+    dlg.showModal();
+  });
+  dlg.addEventListener("close", () => { frame.innerHTML = ""; });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  document.getElementById("vlX").onclick = () => dlg.close();
+  draw();
 })();
 
 
