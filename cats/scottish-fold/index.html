@@ -2591,8 +2591,15 @@ a.eb-card:focus-visible{outline:3px solid #0066CC;outline-offset:3px}
 .vl-dlg::backdrop{background:rgb(0 0 0 / .78)}
 .vl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:#fff;font-size:16px;font-weight:600;line-height:1.25}
 .vl-x{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1D1D1F;font-size:18px;cursor:pointer}
-.vl-frame{height:min(74vh,690px);border-radius:18px;overflow:hidden;background:#000}
-.vl-frame iframe{width:100%;height:100%;border:0;display:block}
+.vl-frame{position:relative;height:min(74vh,690px);border-radius:18px;overflow:hidden;background:#1D1D1F}
+.vl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .25s}
+.vl-frame.on iframe{opacity:1;pointer-events:auto}
+.vl-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:0 20px 34px;text-align:center;color:#fff;text-decoration:none;font-size:15px}
+.vl-wait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vl-wait::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0 / .35),rgb(0 0 0 / .9) 72%)}
+.vl-wait b,.vl-wait span{position:relative;z-index:1}
+.vl-wait b{padding:15px 26px;border-radius:999px;background:#fff;color:#1D1D1F;font-size:17px}
+.vl-frame.on .vl-wait{visibility:hidden}
 .vl-tt{display:block;padding:14px 0 4px;text-align:center;color:#fff;font-size:15px}
 @media (max-width:860px){.vl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.vl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.vl-card h3{font-size:15.5px}.vl-play{width:40px;height:40px;right:9px;bottom:9px}}
@@ -4229,7 +4236,7 @@ footer.cf{position:relative;z-index:2}
       <dialog class="vl-dlg" id="vlDlg" aria-labelledby="vlDlgT">
         <div class="vl-bar"><span id="vlDlgT"></span><button type="button" class="vl-x" id="vlX" aria-label="Close video">&#10005;</button></div>
         <div class="vl-frame" id="vlFrame"></div>
-        <a class="vl-tt" id="vlTT" target="_blank" rel="noopener">Not playing? Watch on TikTok</a>
+        <a class="vl-tt" id="vlTT" target="_blank" rel="noopener">Open in TikTok</a>
       </dialog>
 
       <!-- E-BOOKS & GUIDES -->
@@ -5941,7 +5948,7 @@ const VIDEOS = [
   const grid = document.getElementById("vlGrid"), chips = document.getElementById("vlChips"), more = document.getElementById("vlMore"), dlg = document.getElementById("vlDlg"); if (!grid) return;
   const frame = document.getElementById("vlFrame"), FIRST = 8, topics = ["All", "New cat parents", "Kittens", "Food & litter", "Grooming & health", "Behaviour & myths"];
   const esc = s => s.replace(/&/g, "&amp;"), url = v => `https://www.tiktok.com/@jasonthecatguy/video/${v.id}`;
-  let topic = "All", open = false;
+  let topic = "All", open = false, timer;
   const draw = () => {
     chips.innerHTML = topics.map(t => `<button type="button" aria-pressed="${t === topic}">${esc(t)}</button>`).join("");
     chips.querySelectorAll("button").forEach((b, i) => b.onclick = () => { topic = topics[i]; draw(); chips.children[i].focus({preventScroll: true}); });
@@ -5954,10 +5961,18 @@ const VIDEOS = [
     const a = e.target.closest("[data-v]"); if (!a || !dlg.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault(); const v = VIDEOS.find(x => x.id === a.dataset.v);
     document.getElementById("vlDlgT").textContent = v.title; document.getElementById("vlTT").href = url(v);
-    frame.innerHTML = `<iframe src="https://www.tiktok.com/player/v1/${v.id}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+    frame.classList.remove("on"); clearTimeout(timer);
+    frame.innerHTML = `<a class="vl-wait" href="${url(v)}" target="_blank" rel="noopener"><img src="img/videos/${v.id}.webp" alt=""><span role="status">Loading video&hellip;</span><b>Watch on TikTok</b></a><iframe src="https://www.tiktok.com/player/v1/${v.id}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+    timer = setTimeout(() => { const s = frame.querySelector("[role=status]"); if (s && !frame.classList.contains("on")) s.textContent = "The player isn't loading here. Tap to watch it on TikTok."; }, 7000);
     dlg.showModal();
   });
-  dlg.addEventListener("close", () => { frame.innerHTML = ""; });
+  // The TikTok player only appears once it reports it is working, so a failed load never shows a blank box.
+  window.addEventListener("message", e => {
+    const f = frame.querySelector("iframe"); if (!f || e.source !== f.contentWindow || e.origin !== "https://www.tiktok.com") return;
+    let d = e.data; if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { d = {}; } }
+    const t = (d && d.type) || ""; if (/error/i.test(t)) frame.classList.remove("on"); else if (/^on/.test(t)) frame.classList.add("on");
+  });
+  dlg.addEventListener("close", () => { clearTimeout(timer); frame.classList.remove("on"); frame.innerHTML = ""; });
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   document.getElementById("vlX").onclick = () => dlg.close();
   draw();
