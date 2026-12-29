@@ -4230,7 +4230,7 @@ footer.cf{position:relative;z-index:2}
       <section class="vl" id="videos" aria-labelledby="vlT">
         <p class="bl-k">Videos</p>
         <h2 id="vlT">Learn it <span>by watching.</span></h2>
-        <p class="bl-sub">Short, practical lessons from my TikTok. Pick a topic and press play.</p>
+        <p class="bl-sub">Short, practical lessons from my TikTok and Instagram. Pick a topic and press play.</p>
         <div class="bl-chips" id="vlChips" role="group" aria-label="Filter videos"></div>
         <div class="vl-grid" id="vlGrid"></div>
         <button type="button" class="vl-more" id="vlMore" hidden></button>
@@ -5918,30 +5918,47 @@ const ARTICLES = [
 })();
 
 
-// ===== Learn: video lessons (TikTok). To add one: put its video number, topic and title here, and a 300x400 cover in img/videos/<number>.webp =====
+// ===== Learn: video lessons. To add one: put its id from the TikTok or Instagram link, topic and title here ("ig": true for Instagram), and a 300x400 cover in img/videos/<id>.webp =====
 const VIDEOS = [
   {"id": "7415660515214560518", "cat": "New cat parents", "title": "Know this before you get a cat"},
   {"id": "7410921055851728133", "cat": "New cat parents", "title": "Kittens for beginners"},
   {"id": "7378808618331671813", "cat": "New cat parents", "title": "5 essentials for first-time cat parents"},
+  {"id": "C50LZZPokbS", "cat": "Grooming & health", "title": "How to trim your cat's nails", "ig": true},
   {"id": "7428969753860918533", "cat": "Food & litter", "title": "How to potty train your cat"},
   {"id": "7416349620202130694", "cat": "Food & litter", "title": "How to fix a smelly litter box"},
   {"id": "7649046984782892296", "cat": "Behaviour & myths", "title": "Why cats are active at night"},
+  {"id": "DZCaB3VspnW", "cat": "Food & litter", "title": "When your cat stops using the litter box", "ig": true},
   {"id": "7411220166320655622", "cat": "Kittens", "title": "How to feed a 5-week-old kitten"},
   {"id": "7623040529407773970", "cat": "Grooming & health", "title": "Fleas: what they are and how to stop them"},
+  {"id": "DRE-Hc4DKp5", "cat": "Food & litter", "title": "What to do with a picky eater", "ig": true},
   {"id": "7646832731791412498", "cat": "Behaviour & myths", "title": "Why your cat keeps leaving the house"},
+  {"id": "DW-xEY0DJbb", "cat": "Behaviour & myths", "title": "Why your cat needs a scratch post", "ig": true},
   {"id": "7503802011553418501", "cat": "Food & litter", "title": "Homemade cat food with chicken parts"},
+  {"id": "C5X8PpRoam_", "cat": "New cat parents", "title": "Taking your cat outdoors", "ig": true},
   {"id": "7568442540999953682", "cat": "Kittens", "title": "How to stop kitten aggression early"},
+  {"id": "DBJstnNo8bf", "cat": "Kittens", "title": "How play shows a kitten is healthy", "ig": true},
   {"id": "7643557883346554119", "cat": "Grooming & health", "title": "Worms: the signs and why deworming matters"},
+  {"id": "DI_zaFeom8M", "cat": "Behaviour & myths", "title": "Do cats spit venom?", "ig": true},
   {"id": "7518445088331140370", "cat": "Food & litter", "title": "The proper way to feed dry food"},
+  {"id": "DR4D_TziFlW", "cat": "New cat parents", "title": "Tracking a cat that wanders", "ig": true},
   {"id": "7460807542315306245", "cat": "Kittens", "title": "Help your kitten wean faster"},
+  {"id": "C_Oed_DIFxL", "cat": "Grooming & health", "title": "Keeping a longhair coat healthy", "ig": true},
   {"id": "7526680863145331974", "cat": "Kittens", "title": "When to introduce litter to a kitten"},
+  {"id": "DZAl4m-MKTb", "cat": "Behaviour & myths", "title": "Your cat isn't being stubborn", "ig": true},
   {"id": "7494656019902041349", "cat": "Grooming & health", "title": "Cat hairballs, explained"},
+  {"id": "C4VFkXuIwFG", "cat": "Kittens", "title": "How much protein kittens need", "ig": true},
   {"id": "7404045470999301381", "cat": "Grooming & health", "title": "What matted fur does to a cat"},
+  {"id": "DXZm3vWDMro", "cat": "Grooming & health", "title": "Handling tear stains on Persians", "ig": true},
   {"id": "7475695460963945733", "cat": "Grooming & health", "title": "How to deal with cat fur at home"},
+  {"id": "DQ4SeOVDMkH", "cat": "Behaviour & myths", "title": "Why cats have slit eyes", "ig": true},
   {"id": "7703599794987568402", "cat": "Grooming & health", "title": "Keeping your cat cool in hot weather"},
+  {"id": "DBEoysyInxy", "cat": "Kittens", "title": "Why all kittens have blue eyes", "ig": true},
   {"id": "7490501210705759543", "cat": "Grooming & health", "title": "How to know your female cat is in heat"},
+  {"id": "DHS25hBovmO", "cat": "Grooming & health", "title": "The right age to mate a female cat", "ig": true},
   {"id": "7406425632671862022", "cat": "Grooming & health", "title": "After mating: what happens next"},
+  {"id": "DKra0VwtlZh", "cat": "Grooming & health", "title": "Signs of recovery after giving birth", "ig": true},
   {"id": "7662316139384556808", "cat": "Behaviour & myths", "title": "Why male cats fight"},
+  {"id": "DVap4kKDByr", "cat": "New cat parents", "title": "What a pedigree certificate proves", "ig": true},
   {"id": "7459422289801514245", "cat": "Behaviour & myths", "title": "Are you raising an aggressive cat?"},
   {"id": "7365131001795710216", "cat": "Behaviour & myths", "title": "Catnip, explained"},
   {"id": "7499143654896962871", "cat": "Behaviour & myths", "title": "Tabby is not a cat breed"},
@@ -5950,7 +5967,8 @@ const VIDEOS = [
 (() => {
   const grid = document.getElementById("vlGrid"), chips = document.getElementById("vlChips"), more = document.getElementById("vlMore"), dlg = document.getElementById("vlDlg"); if (!grid) return;
   const frame = document.getElementById("vlFrame"), FIRST = 8, topics = ["All", "New cat parents", "Kittens", "Food & litter", "Grooming & health", "Behaviour & myths"];
-  const esc = s => s.replace(/&/g, "&amp;"), url = v => `https://www.tiktok.com/@jasonthecatguy/video/${v.id}`;
+  const esc = s => s.replace(/&/g, "&amp;"), url = v => v.ig ? `https://www.instagram.com/reel/${v.id}/` : `https://www.tiktok.com/@jasonthecatguy/video/${v.id}`,
+    player = v => v.ig ? `https://www.instagram.com/reel/${v.id}/embed/` : `https://www.tiktok.com/player/v1/${v.id}?autoplay=1&rel=0`, site = v => v.ig ? "Instagram" : "TikTok";
   let topic = "All", open = false, timer;
   const draw = () => {
     chips.innerHTML = topics.map(t => `<button type="button" aria-pressed="${t === topic}">${esc(t)}</button>`).join("");
@@ -5963,17 +5981,17 @@ const VIDEOS = [
   grid.addEventListener("click", e => {
     const a = e.target.closest("[data-v]"); if (!a || !dlg.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault(); const v = VIDEOS.find(x => x.id === a.dataset.v);
-    document.getElementById("vlDlgT").textContent = v.title; document.getElementById("vlTT").href = url(v);
+    document.getElementById("vlDlgT").textContent = v.title; document.getElementById("vlTT").href = url(v); document.getElementById("vlTT").textContent = `Open in ${site(v)}`;
     frame.classList.remove("on"); clearTimeout(timer);
-    frame.innerHTML = `<a class="vl-wait" href="${url(v)}" target="_blank" rel="noopener"><img src="img/videos/${v.id}.webp" alt=""><span role="status">Loading video&hellip;</span><b>Watch on TikTok</b></a><iframe src="https://www.tiktok.com/player/v1/${v.id}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
-    timer = setTimeout(() => { const s = frame.querySelector("[role=status]"); if (s && !frame.classList.contains("on")) s.textContent = "The player isn't loading here. Tap to watch it on TikTok."; }, 7000);
+    frame.innerHTML = `<a class="vl-wait" href="${url(v)}" target="_blank" rel="noopener"><img src="img/videos/${v.id}.webp" alt=""><span role="status">Loading video&hellip;</span><b>Watch on ${site(v)}</b></a><iframe src="${player(v)}" title="${esc(v.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+    timer = setTimeout(() => { const s = frame.querySelector("[role=status]"); if (s && !frame.classList.contains("on")) s.textContent = `The player isn't loading here. Tap to watch it on ${site(v)}.`; }, 7000);
     dlg.showModal();
   });
-  // The TikTok player only appears once it reports it is working, so a failed load never shows a blank box.
+  // The player only appears once it reports it is working, so a failed load never shows a blank box.
   window.addEventListener("message", e => {
-    const f = frame.querySelector("iframe"); if (!f || e.source !== f.contentWindow || e.origin !== "https://www.tiktok.com") return;
+    const f = frame.querySelector("iframe"); if (!f || e.source !== f.contentWindow || !["https://www.tiktok.com", "https://www.instagram.com"].includes(e.origin)) return;
     let d = e.data; if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { d = {}; } }
-    const t = (d && d.type) || ""; if (/error/i.test(t)) frame.classList.remove("on"); else if (/^on/.test(t)) frame.classList.add("on");
+    const t = (d && d.type) || ""; if (/error/i.test(t)) frame.classList.remove("on"); else if (/^on|^MEASURE$/.test(t)) frame.classList.add("on");
   });
   dlg.addEventListener("close", () => { clearTimeout(timer); frame.classList.remove("on"); frame.innerHTML = ""; });
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
